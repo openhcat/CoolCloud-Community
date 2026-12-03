@@ -17,7 +17,7 @@ Read this at the start of every task, before touching code. `PROJECT-PLAN.md` ho
 
 Every prompt from the owner runs this, in order:
 
-1. **Five flagship apps** — the next five rows of the tracker. Real parity features (fields, cards, signals, KPIs, playbooks), never copy-paste filler. Batch 1 (done): Central file hub, Secure sharing, Support portal, Service dashboard, Quality checks. Batch 2 (this cycle): Help center, Feedback board, Service status page, Resource booking, Backup & restore.
+1. **Five flagship apps** — the next five rows of the tracker. Real parity features (fields, cards, signals, KPIs, playbooks), never copy-paste filler. Batch 1 (done): Central file hub, Secure sharing, Support portal, Service dashboard, Quality checks. Batch 2 (done): Help center, Feedback board, Service status page, Resource booking, Backup checklist. Batch 3 (done): Version comparison, PDF tools, Templates library, Media library, File activity. **Batch 4 is next**: Customer training, Customer community, Surveys, Volunteer coordinator, Club hub.
 2. **One CC NEWS article** on the batch subject, researched with real sources and cited.
 3. **One security update**, verified on the wire, written into the changelog and the update feed.
 4. **One feature update every 4 days** (see the calendar in `PROJECT-PLAN.md`). If the date has passed, ship it in the same prompt and move the date forward.

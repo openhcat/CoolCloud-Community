@@ -148,10 +148,20 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(), payment=(), usb=()');
+  res.setHeader(
+    'Permissions-Policy',
+    'camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), browsing-topics=(), interest-cohort=(), display-capture=()'
+  );
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  /* Baseline policy: only this origin may frame a page, inject a base tag,
+     load plugin objects or post a form. script-src/style-src stay open until
+     the clients move to nonces, because both use inline handlers/styles. */
+  res.setHeader(
+    'Content-Security-Policy',
+    "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+  );
   const forwardedProto = String(req.headers['x-forwarded-proto'] || '')
     .split(',')[0]
     .trim()

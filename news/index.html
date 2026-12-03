@@ -28,7 +28,7 @@
       <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
     </div>
     <dl class="statrow">
-      <div><dt>Batches shipped</dt><dd>2 / 10</dd></div>
+      <div><dt>Batches shipped</dt><dd>3 / 10</dd></div>
       <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
       <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
       <div><dt>26 status</dt><dd>Supported</dd></div>
@@ -77,37 +77,42 @@
     <h2>Latest updates</h2>
     <a class="more" href="updates.html">All updates →</a>
   </div>
-  <div class="grid-3"><article class="card update" id="u-2026-12-03-security-update-resource-policy-cross-do">
+  <div class="grid-3"><article class="card update" id="u-2026-12-03-security-update-frame-and-form-lockdown-">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Security update: frame and form lockdown, and an ad-tracking opt-out</h3>
+  </header>
+  <ul class="bullets"><li>New: every response now carries <code>Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'</code>. Only CoolCloud itself can frame a page, an injected <code>&lt;base&gt;</code> tag can no longer re-point relative scripts, plugin objects are refused, and a form cannot post credentials to another origin.</li><li><code>script-src</code> and <code>style-src</code> are deliberately not restricted yet: both clients use inline handlers and styles, so a nonce-based policy is the next step rather than a half-policy that breaks the app.</li><li>New: <code>Permissions-Policy</code> now also sends <code>browsing-topics=(), interest-cohort=(), display-capture=()</code>, so the browser exposes no Topics or cohort signal to this origin and screen capture cannot start without an explicit call.</li><li>Verified on the wire with <code>curl -I</code>: the headers appear on <code>/</code>, <code>/v27/</code>, <code>/26/</code> and API responses, and <code>X-Frame-Options: SAMEORIGIN</code> still covers older browsers.</li><li>No account data, app or file format changed.</li></ul>
+</article><article class="card update" id="u-2026-12-03-batch-3-documents-that-review-themselves">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Batch 3: documents that review themselves</h3>
+  </header>
+  <ul class="bullets"><li>Version comparison now records a named reviewer, line counts and a decision deadline: the card says when a high-risk change is sitting with no decision, and the KPIs count pending documents, high-risk contracts and the net line change.</li><li>PDF tools records attempts and the size before and after compression: a job that failed twice needs a person, and compression that made the file bigger is a warning rather than a success.</li><li>Templates library tracks approval, usage and the next review date: a stale template stays visible but is flagged, and a template approved without a named approver gets called out.</li><li>Media library now has alt text, renditions and a licence end date: an expired or unknown licence is blocked on the card before it reaches a campaign.</li><li>File activity gains severity and a case reference: suspicious activity that nobody has reviewed is the loudest signal in the batch, and external shares without a case are nudged into one.</li><li>Backup checklist counts a service as Protected only when its restore was actually proven: a backup marked Protected but never restored is counted once, as Unproven.</li><li>Read the batch article: <a href="article-documents-review-themselves.html">Documents that review themselves</a>.</li></ul>
+</article><article class="card update" id="u-2026-12-03-security-update-resource-policy-cross-do">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
     <h3>Security update: resource policy, cross-domain policy and TLS-aware cookies</h3>
   </header>
   <ul class="bullets"><li>New: every response now sends <code>Cross-Origin-Resource-Policy: same-origin</code> and <code>X-Permitted-Cross-Domain-Policies: none</code>, so no other origin can embed or fetch workspace responses and legacy plugins get no cross-domain policy file.</li><li>Session cookies are now marked <code>Secure</code> when the server itself is serving TLS, not only when a proxy reported <code>X-Forwarded-Proto: https</code> — a direct-TLS deployment can no longer issue a cookie without the flag.</li><li>Unchanged and re-verified: <code>HttpOnly</code>, <code>SameSite=Strict</code>, <code>Cache-Control: no-store</code> on API responses, origin checks on every mutation, and per-address sign-in throttling.</li><li>No account data, app or file format changed.</li></ul>
-</article><article class="card update" id="u-2026-12-03-batch-2-the-support-stack-gets-signals-a">
-  <header class="update-head">
-    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
-    <h3>Batch 2: the support stack gets signals and real numbers</h3>
-  </header>
-  <ul class="bullets"><li>Help center, Feedback board, Service status page, Resource booking and Backup checklist now carry per-app <code>signal</code> and <code>kpis</code> hooks: an overdue article review, a critical unplanned request, a published outage, a double booking and a restore that has never been tested all show on the card itself.</li><li>The KPI panel is per app: published and needing review for the help center, votes and shipped for feedback, components and incidents for status, conflicts for bookings, and unproven restores for backups.</li><li>Read the batch article: <a href="article-support-stack.html">The support stack without the per-seat tax</a>.</li></ul>
-</article><article class="card update" id="u-2026-12-03-security-update-stricter-responses-safer">
-  <header class="update-head">
-    <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
-    <h3>Security update: stricter responses, safer sessions, clearer policy</h3>
-  </header>
-  <ul class="bullets"><li>New: every response now sends <code>Permissions-Policy</code> (camera and microphone only for this origin, no geolocation, payment or USB) and <code>Cross-Origin-Opener-Policy: same-origin</code>, and <code>Strict-Transport-Security</code> whenever the request arrived over HTTPS.</li><li>Verified on the wire: <code>/api</code> responses are <code>Cache-Control: no-store</code>, so a shared or kiosk browser cannot replay another account's data from disk.</li><li>Verified on the wire: session cookies are <code>HttpOnly</code>, <code>SameSite=Strict</code>, and <code>Secure</code> whenever the request came over HTTPS.</li><li>Verified on the server: repeated failed sign-ins are counted per address and the address is locked for the configured window before the password is checked.</li><li>No account data, app or file format changed in this update.</li></ul>
 </article></div>
 </section>
 
 <section class="wrap section">
   <div class="section-head">
     <h2>Articles</h2>
-    <span class="pill">Batch 2</span>
+    <span class="pill">Batch 3</span>
   </div>
   <div class="grid-2">
     <a class="card guide" href="article-support-stack.html">
         <span class="guide-num">Batch 2 · The support stack</span>
         <h3>The support stack without the per-seat tax</h3>
         <p>Zendesk sells knowledge next to tickets, Canny bills every voter, Statuspage sells the page but not the monitoring. Five apps in this batch are built to close those gaps without a per-seat meter.</p>
+        <span class="more">Read →</span>
+      </a><a class="card guide" href="article-documents-review-themselves.html">
+        <span class="guide-num">Batch 3 · Documents that review themselves</span>
+        <h3>Documents that review themselves</h3>
+        <p>Document comparison, PDF jobs, template approval, asset rights and the file trail are sold as five separate products, each billed per seat. The work is one loop: a change, a decision, proof, and a record that outlives the meeting.</p>
         <span class="more">Read →</span>
       </a>
   </div>

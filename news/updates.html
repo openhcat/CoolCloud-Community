@@ -28,7 +28,19 @@
     <button class="chip on" data-filter="all">All</button>
     <button class="chip" data-filter="Security">Security</button><button class="chip" data-filter="Feature">Feature</button><button class="chip" data-filter="Fix">Fix</button><button class="chip" data-filter="Platform">Platform</button>
   </div>
-  <div class="stack" id="update-list"><div data-type="Security"><article class="card update" id="u-2026-12-03-security-update-resource-policy-cross-do">
+  <div class="stack" id="update-list"><div data-type="Security"><article class="card update" id="u-2026-12-03-security-update-frame-and-form-lockdown-">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Security update: frame and form lockdown, and an ad-tracking opt-out</h3>
+  </header>
+  <ul class="bullets"><li>New: every response now carries <code>Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'</code>. Only CoolCloud itself can frame a page, an injected <code>&lt;base&gt;</code> tag can no longer re-point relative scripts, plugin objects are refused, and a form cannot post credentials to another origin.</li><li><code>script-src</code> and <code>style-src</code> are deliberately not restricted yet: both clients use inline handlers and styles, so a nonce-based policy is the next step rather than a half-policy that breaks the app.</li><li>New: <code>Permissions-Policy</code> now also sends <code>browsing-topics=(), interest-cohort=(), display-capture=()</code>, so the browser exposes no Topics or cohort signal to this origin and screen capture cannot start without an explicit call.</li><li>Verified on the wire with <code>curl -I</code>: the headers appear on <code>/</code>, <code>/v27/</code>, <code>/26/</code> and API responses, and <code>X-Frame-Options: SAMEORIGIN</code> still covers older browsers.</li><li>No account data, app or file format changed.</li></ul>
+</article></div><div data-type="Feature"><article class="card update" id="u-2026-12-03-batch-3-documents-that-review-themselves">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Batch 3: documents that review themselves</h3>
+  </header>
+  <ul class="bullets"><li>Version comparison now records a named reviewer, line counts and a decision deadline: the card says when a high-risk change is sitting with no decision, and the KPIs count pending documents, high-risk contracts and the net line change.</li><li>PDF tools records attempts and the size before and after compression: a job that failed twice needs a person, and compression that made the file bigger is a warning rather than a success.</li><li>Templates library tracks approval, usage and the next review date: a stale template stays visible but is flagged, and a template approved without a named approver gets called out.</li><li>Media library now has alt text, renditions and a licence end date: an expired or unknown licence is blocked on the card before it reaches a campaign.</li><li>File activity gains severity and a case reference: suspicious activity that nobody has reviewed is the loudest signal in the batch, and external shares without a case are nudged into one.</li><li>Backup checklist counts a service as Protected only when its restore was actually proven: a backup marked Protected but never restored is counted once, as Unproven.</li><li>Read the batch article: <a href="article-documents-review-themselves.html">Documents that review themselves</a>.</li></ul>
+</article></div><div data-type="Security"><article class="card update" id="u-2026-12-03-security-update-resource-policy-cross-do">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
     <h3>Security update: resource policy, cross-domain policy and TLS-aware cookies</h3>

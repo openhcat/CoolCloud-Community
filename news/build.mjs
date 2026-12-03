@@ -69,6 +69,9 @@ const BATCH1 = new Set(['file-hub', 'secure-sharing', 'support-portal', 'service
 /** Batch 2: the support stack, with signals and per-app KPIs. */
 const BATCH2 = new Set(['help-center', 'feedback-board', 'status-page', 'resource-booking', 'backup-checklist']);
 
+/** Batch 3: documents that review themselves. */
+const BATCH3 = new Set(['version-compare', 'pdf-tools', 'templates-library', 'media-library', 'file-activity']);
+
 const PLAN = {
   'file-hub': { w: 1, f: 'Unified index with saved sources, per-source health and a quick "open in" for Collabora and drives.' },
   'pdf-tools': { w: 3, f: 'Background job queue with retry, page thumbnails and a before/after diff of the output.' },
@@ -125,6 +128,34 @@ const PLAN = {
 const CATEGORY_ORDER = ['Files', 'Customers', 'Business operations', 'Community & groups', 'Personal & home', 'Media', 'Self-hosting'];
 
 const UPDATES = [
+  {
+    date: '2026-12-03',
+    dateLabel: '3 December 2026',
+    type: 'Security',
+    title: 'Security update: frame and form lockdown, and an ad-tracking opt-out',
+    body: [
+      'New: every response now carries `Content-Security-Policy: frame-ancestors \'self\'; base-uri \'self\'; object-src \'none\'; form-action \'self\'`. Only CoolCloud itself can frame a page, an injected `<base>` tag can no longer re-point relative scripts, plugin objects are refused, and a form cannot post credentials to another origin.',
+      '`script-src` and `style-src` are deliberately not restricted yet: both clients use inline handlers and styles, so a nonce-based policy is the next step rather than a half-policy that breaks the app.',
+      'New: `Permissions-Policy` now also sends `browsing-topics=(), interest-cohort=(), display-capture=()`, so the browser exposes no Topics or cohort signal to this origin and screen capture cannot start without an explicit call.',
+      'Verified on the wire with `curl -I`: the headers appear on `/`, `/v27/`, `/26/` and API responses, and `X-Frame-Options: SAMEORIGIN` still covers older browsers.',
+      'No account data, app or file format changed.'
+    ]
+  },
+  {
+    date: '2026-12-03',
+    dateLabel: '3 December 2026',
+    type: 'Feature',
+    title: 'Batch 3: documents that review themselves',
+    body: [
+      'Version comparison now records a named reviewer, line counts and a decision deadline: the card says when a high-risk change is sitting with no decision, and the KPIs count pending documents, high-risk contracts and the net line change.',
+      'PDF tools records attempts and the size before and after compression: a job that failed twice needs a person, and compression that made the file bigger is a warning rather than a success.',
+      'Templates library tracks approval, usage and the next review date: a stale template stays visible but is flagged, and a template approved without a named approver gets called out.',
+      'Media library now has alt text, renditions and a licence end date: an expired or unknown licence is blocked on the card before it reaches a campaign.',
+      'File activity gains severity and a case reference: suspicious activity that nobody has reviewed is the loudest signal in the batch, and external shares without a case are nudged into one.',
+      'Backup checklist counts a service as Protected only when its restore was actually proven: a backup marked Protected but never restored is counted once, as Unproven.',
+      'Read the batch article: [Documents that review themselves](article-documents-review-themselves.html).'
+    ]
+  },
   {
     date: '2026-12-03',
     dateLabel: '3 December 2026',
@@ -249,6 +280,53 @@ const ARTICLES = [
         <li><a href="https://betterstack.com/community/comparisons/statuspage-vs-instatus/" rel="noopener">Better Stack &mdash; Statuspage vs Instatus (2026)</a></li>
         <li><a href="https://enterprisetechie.com/backup-restore-testing" rel="noopener">Enterprise Techie &mdash; backup restore testing checklist (2026)</a></li>
         <li><a href="https://checkflow.io/templates/information-technology/backup-verification-checklist" rel="noopener">CheckFlow &mdash; backup verification and restore test checklist</a></li>
+      </ul>`
+  },
+  {
+    slug: 'documents-review-themselves',
+    title: 'Documents that review themselves',
+    kicker: 'Batch 3 · Documents that review themselves',
+    date: '3 December 2026',
+    summary:
+      'Document comparison, PDF jobs, template approval, asset rights and the file trail are sold as five separate products, each billed per seat. The work is one loop: a change, a decision, proof, and a record that outlives the meeting.',
+    body: `
+      <p>Every document that matters is reviewed at least once. A contract is redlined, a board pack is assembled from six PDFs, a proposal is built from an approved template, a campaign image is cleared for use, and someone later asks who shared the signed copy. Those are not five products. They are five moments in one loop, and most suites sell them separately because each one can carry its own per-seat price.</p>
+
+      <h2>What the leaders actually charge for</h2>
+      <p><strong>Comparison.</strong> Draftable sells Basic at US$129 per user per year and legal-grade Compare at US$261, with side-by-side review across 300+ formats, OCR for scanned PDFs, and &mdash; on the legal plan &mdash; a Departures Table and integrations into iManage, NetDocuments and SharePoint (<a href="https://www.draftable.com/pricing" rel="noopener">Draftable pricing</a>). The output is excellent. The unit is still a seat, and the Mac client is still listed as forthcoming on the same page.</p>
+      <p><strong>Transformation.</strong> Adobe&rsquo;s online Compress PDF is &ldquo;available for free with limited use&rdquo; and accepts files up to 2 GB; unlimited and batch processing need a paid plan (<a href="https://helpx.adobe.com/acrobat/web/manage-cloud-storage/manage-adobe-cloud-files/file-size-storage-limitations.html" rel="noopener">Adobe</a>). Smallpdf&rsquo;s free tier caps daily downloads without publishing the number, with Pro around $9&ndash;12 a month and Team priced per user (<a href="https://techpresso.co/reviews/smallpdf-review" rel="noopener">Techpresso, 2026</a>). Nobody sells you the queue &mdash; only the operation.</p>
+      <p><strong>Governance.</strong> Templafy is the clearest statement of the real problem: templates and assets update from one centrally managed library, compliance text is inserted automatically, and audit trails and version history are produced as a side effect of people using Word and PowerPoint normally (<a href="https://www.templafy.com/home/platform/document-compliance" rel="noopener">Templafy</a>). That is template governance, and it is enterprise-priced.</p>
+      <p><strong>Rights and retrieval.</strong> Digital asset management is the most opaque market of the four. Bynder publishes no prices at all; reported contracts run from roughly $20,000 to $100,000+ a year, with a median near $41,000, professional services on top, and renewal escalations averaging 20&ndash;23% (<a href="https://baseline.is/guides/bynder-vs-brandfolder" rel="noopener">Baseline, 2026</a>). Brandfolder is reported around $500 a month at entry and a median near $25,000, still quoted rather than listed (<a href="https://brault.app/blog/digital-asset-management/bynder-vs-brandfolder" rel="noopener">Brault, 2026</a>).</p>
+
+      <h2>The audit trail has an expiry date</h2>
+      <p>The detail that decides most of these arguments is not a feature comparison. Google Workspace keeps Drive log events for <strong>six months</strong>, and its own documentation warns that not all activities are logged and that most Drive events are recorded only for files owned by users on supported editions (<a href="https://knowledge.workspace.google.com/admin/reports/drive-log-events" rel="noopener">Google Workspace Help</a>, <a href="https://knowledge.workspace.google.com/admin/reports/data-retention-and-lag-times" rel="noopener">retention table</a>). If the question is &ldquo;who shared this in March&rdquo; and it is now October, the tool that was supposed to know has already forgotten. A file trail you own is not a nicer audit log; it is the only one that survives the retention window.</p>
+
+      <h2>What batch 3 ships</h2>
+      <ul class="bullets">
+        <li><strong>Version comparison</strong> &mdash; a named reviewer, line counts and a decision deadline. A high-risk change with no decision is flagged on the card; the KPIs count pending documents, high-risk contracts and the net line change, so the register can be read in ten seconds.</li>
+        <li><strong>PDF tools</strong> &mdash; attempts and the size before and after. A job that failed twice says it needs a person, compression that made the file bigger is a warning, and the panel totals the megabytes actually reclaimed.</li>
+        <li><strong>Templates library</strong> &mdash; approval, usage count and review date. A stale template stays visible but is flagged, and an &ldquo;approved&rdquo; template with no named approver is called out instead of being trusted by default.</li>
+        <li><strong>Media library</strong> &mdash; alt text, renditions and a licence end date. An expired or unknown licence blocks on the card before the asset reaches a campaign, and a licence expiring inside thirty days is a warning, not a surprise.</li>
+        <li><strong>File activity</strong> &mdash; severity and a case reference. Suspicious activity nobody has reviewed is the loudest signal in the batch; an external share without a case gets nudged into one, and closing a case is a visible outcome.</li>
+      </ul>
+
+      <h2>Why metadata beats the diff</h2>
+      <p>A diff tells you what changed. It does not tell you whether anyone accepted it, whether the approver was allowed to, whether the template was current, or whether the image was still licensed when it shipped. Those are four small pieces of metadata, and together they let a document report its own state: <em>in review, high risk, decision due Friday, reviewer named, licence valid until June</em>. That sentence is what a reviewer actually needs, and it costs nothing to store next to the record.</p>
+      <p>That is also the difference between an app with four counters and an app that knows what is wrong with its own data. The signal hook on each card is deliberately blunt: one sentence, one tone, one thing to do next.</p>
+
+      <h2>What we deliberately do not do</h2>
+      <p>No silent OCR of your contracts, no AI summary of a legal change that nobody signed off, no asset library that phones a CDN to check a licence, and no per-seat meter on the review queue. Records stay in your database, export as CSV, and the original file is never overwritten by an operation. Cody can read a record &mdash; and asks Defender for permission on every read.</p>
+
+      <h2>Sources</h2>
+      <ul class="bullets tiny">
+        <li><a href="https://www.draftable.com/pricing" rel="noopener">Draftable &mdash; Compare pricing (Basic and Legal)</a></li>
+        <li><a href="https://helpx.adobe.com/acrobat/web/manage-cloud-storage/manage-adobe-cloud-files/file-size-storage-limitations.html" rel="noopener">Adobe &mdash; Acrobat web file size and compress limits</a></li>
+        <li><a href="https://techpresso.co/reviews/smallpdf-review" rel="noopener">Techpresso &mdash; Smallpdf review and 2026 pricing</a></li>
+        <li><a href="https://baseline.is/guides/bynder-vs-brandfolder" rel="noopener">Baseline &mdash; Bynder vs Brandfolder contract data (2026)</a></li>
+        <li><a href="https://brault.app/blog/digital-asset-management/bynder-vs-brandfolder" rel="noopener">Brault &mdash; Bynder vs Brandfolder, 2026</a></li>
+        <li><a href="https://www.templafy.com/home/platform/document-compliance" rel="noopener">Templafy &mdash; document compliance and template governance</a></li>
+        <li><a href="https://knowledge.workspace.google.com/admin/reports/drive-log-events" rel="noopener">Google Workspace Help &mdash; Drive log events and what is not logged</a></li>
+        <li><a href="https://knowledge.workspace.google.com/admin/reports/data-retention-and-lag-times" rel="noopener">Google Workspace Help &mdash; data retention and lag times</a></li>
       </ul>`
   }
 ];
@@ -454,7 +532,7 @@ const HOME = `<section class="hero">
       <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
     </div>
     <dl class="statrow">
-      <div><dt>Batches shipped</dt><dd>2 / 10</dd></div>
+      <div><dt>Batches shipped</dt><dd>3 / 10</dd></div>
       <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
       <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
       <div><dt>26 status</dt><dd>Supported</dd></div>
@@ -509,7 +587,7 @@ const HOME = `<section class="hero">
 <section class="wrap section">
   <div class="section-head">
     <h2>Articles</h2>
-    <span class="pill">Batch 2</span>
+    <span class="pill">Batch 3</span>
   </div>
   <div class="grid-2">
     ${ARTICLES.map(
@@ -596,7 +674,7 @@ const APPS_PAGE = `<section class="wrap page-head">
 
 <section class="wrap section">
   <div class="banner">
-    <b>Batches 1 and 2 are shipped.</b> The shared power layer — CSV export, sort, persisted filters and quick keys — is live in all fifty apps, and the five apps marked Batch 2 now carry their own signals and KPIs. Each update deepens five more.
+    <b>Batches 1, 2 and 3 are shipped.</b> The shared power layer — CSV export, sort, persisted filters and quick keys — is live in all fifty apps, and the fifteen apps marked through Batch 3 now carry their own signals and KPIs. Each update deepens five more.
   </div>
 </section>
 
@@ -650,11 +728,8 @@ const APPS_PAGE = `<section class="wrap page-head">
         ${APPS.map((app, index) => {
           const plan = PLAN[app.id] || { w: 5, f: 'Shared power layer: export, saved views and audit trail.' };
           const bench = BENCH[app.category] || BY_CATEGORY_FALLBACK;
-          const shipped = BATCH2.has(app.id)
-            ? ' <span class="pill pill-feature">Batch 2</span>'
-            : BATCH1.has(app.id)
-              ? ' <span class="pill pill-feature">Batch 1</span>'
-              : '';
+          const batch = BATCH3.has(app.id) ? 3 : BATCH2.has(app.id) ? 2 : BATCH1.has(app.id) ? 1 : 0;
+          const shipped = batch ? ` <span class="pill pill-feature">Batch ${batch}</span>` : '';
           return `<tr data-category="${esc(app.category)}" data-wave="${plan.w}" data-search="${esc(
             `${app.title} ${app.category} ${bench.leaders.join(' ')} ${plan.f}`
           ).toLowerCase()}">

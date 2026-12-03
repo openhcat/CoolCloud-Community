@@ -1,5 +1,12 @@
 # Changelog
 
+## 27.0.3 — Batch 3: documents that review themselves
+
+- **Five apps deepened** with parity fields, per-app signals and real KPIs: Version comparison (named reviewer, line counts, decision deadline; pending, high-risk and net-line KPIs), PDF tools (attempts, size before/after; failed-twice, past-due queue and no-savings-compression signals; megabytes reclaimed), Templates library (approval, usage count, review date; stale-but-approved and no-named-approver signals), Media library (alt text, renditions, licence end date; expired/unknown rights and 30-day expiry signals) and File activity (severity, case reference; unreviewed suspicious activity and case-less external shares).
+- **Backup checklist double-count fixed**: a service marked `Protected` whose restore was never tested (or is over 90 days old) is now counted once, as Unproven, and its card says `Unproven` instead of `Protected`. Protected now means backup and proven restore, so Services = Protected + Unproven + the rest.
+- **Security**: a `Content-Security-Policy` baseline on every response — `frame-ancestors 'self'`, `base-uri 'self'`, `object-src 'none'`, `form-action 'self'` — and `Permissions-Policy` now also opts out of `browsing-topics`, `interest-cohort` and `display-capture`. `script-src`/`style-src` stay unrestricted until the clients move off inline handlers.
+- **CC NEWS**: new article *Documents that review themselves* with eight sources, a batch 3 update entry and the security entry; the tracker marks batch 3 and the program counter reads 3 / 10.
+
 ## 27.0.2 — Batch 2: the support stack
 
 - **Five apps deepened** with per-app signals and real KPIs: Help center (overdue review, drafts, published), Feedback board (critical-unplanned flag, votes, planned, shipped), Service status page (outage banner, overdue next update, components, incidents), Resource booking (double-booking detection, conflicts, awaiting approval) and Backup checklist (restore never tested or unproven for 90 days, unproven count, register size).
