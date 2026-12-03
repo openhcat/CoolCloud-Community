@@ -909,6 +909,7 @@ const APPS_PAGE = `<section class="wrap page-head">
 </section>
 
 <section class="wrap section">
+  <style>.app-cell{display:flex;gap:10px;align-items:flex-start}.app-thumb{width:76px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;border:1px solid rgba(0,0,0,.12);flex:none}</style>
   <div class="section-head">
     <h2>Tracker</h2>
     <span class="badge" id="app-count">50 apps</span>
@@ -937,7 +938,7 @@ const APPS_PAGE = `<section class="wrap page-head">
             `${app.title} ${app.category} ${bench.leaders.join(' ')} ${plan.f}`
           ).toLowerCase()}">
             <td class="num">${index + 1}</td>
-            <td><b>${esc(app.title)}</b><span class="tiny dim">${esc(app.description)}</span></td>
+            <td><div class="app-cell"><img class="app-thumb" src="screenshots/apps/${app.id}.jpg" alt="${esc(app.title)} screenshot" loading="lazy" /><div><b>${esc(app.title)}</b><span class="tiny dim">${esc(app.description)}</span></div></div></td>
             <td><span class="tag">${esc(app.category)}</span></td>
             <td>${bench.leaders.map(esc).join(' · ')}</td>
             <td>${esc(plan.f)}</td>
