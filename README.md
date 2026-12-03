@@ -3,11 +3,40 @@
 
 **Your own cloud. One install, every tool your team needs.**
 
+> **CoolCloud AI + Enterprise Edition.** Ask across your workspace with source-linked, review-first AI, then unlock the paid Enterprise apps for code review, releases, approvals, retention, customer operations and engineering capacity. [Explore Enterprise →](mailto:coolcloud.getenterprise@hatcat.me)
+
+
 CoolCloud is a self-hosted collaboration suite: files, calendar, mail, contacts, an editor, tasks and the apps your team actually works in, all on your own hardware under your own accounts. No seat licensing, no outsourced storage, no surprise.
 
 **[CoolCloud website](https://coolcloud.odoo.com/)** — the product site, editions and deployment help.
 
-**[Get Enterprise for more apps →](mailto:coolcloud.getenterprise@hatcat.me)** — Helpdesk, Inventory, Uptime & Status, the full CRM and Finance, SSO and encryption at rest.
+<details>
+<summary><b>Want the Enterprise Version?</b> &nbsp;Click to see what it adds.</summary>
+
+<br />
+
+### CoolCloud Enterprise
+
+Community is the whole platform, permanently free. **Enterprise** is for the team that has to answer to a security review on Monday: the same files, mail, editor and workspace, wrapped in the controls an organisation actually gets audited on.
+
+| Enterprise adds | What you get |
+| --- | --- |
+| **Your brand, everywhere** | Rename the product, replace the wordmark, logo, sign-in page and edition wallpaper |
+| **CoolCloud Defender** | Login lockouts, IP allow/deny lists, country blocks, CLI/API guard and mandatory scanning of every upload and download |
+| **SSO and security keys** | OpenID Connect sign-in, WebAuthn security keys, MFA and session/device control |
+| **Encryption at rest** | AES-256-GCM vault for secrets and app data, with key management and rotation |
+| **Governance** | Audit export, retention schedules, data classification, approval for external sharing, backup verification |
+| **SecureConnect** | Network-level access: users reach the instance only through an authorised tunnel |
+| **UEM and enrollment** | Devices, managed apps, enrollment codes and the CoolCloud Enrollment mobile app |
+| **Full operations apps** | CRM pipeline and forecasting, Finance expenses, recurring invoices and export, Helpdesk, Inventory, Uptime & Status |
+| **Workspace at scale** | Portfolios, capacity planning, approval chains, RAID, health scoring and scheduled reports |
+| **Priority support** | Deployment review, upgrade help and a direct line to the people who built it |
+
+**[Get Enterprise →](mailto:coolcloud.getenterprise@hatcat.me)** &nbsp;·&nbsp; [Compare editions](docs/COMMUNITY-AND-ENTERPRISE.txt) &nbsp;·&nbsp; [Set up an organisation](docs/guides/ORGANIZATION-SETUP.md)
+
+<sub>This block stays collapsed so the Community README stays about Community. It is not shown anywhere inside a running instance.</sub>
+
+</details>
 
 ```bash
 git clone https://github.com/openhcat/CoolCloud-Community.git
@@ -38,6 +67,7 @@ Then open `http://localhost:8080`.
 | **CC Defender: login lockouts, IP allow/deny lists, country blocks, CLI/API guard** | — | ✓ |
 | **IP allowlists, password policy, session caps, audit export** | — | ✓ |
 | Priority support and deployment review | — | ✓ |
+| **Workspace OS: portfolios, capacity planning, approval chains, RAID, health scoring** | ✓ | ✓ |
 
 Community is complete for a small team and permanently free. **CoolCloud Enterprise** adds the branded edition, SSO, encryption at rest, hardening controls and the fuller CRM/Finance apps. More at the [CoolCloud website](https://coolcloud.odoo.com/).
 
@@ -47,7 +77,20 @@ Community is complete for a small team and permanently free. **CoolCloud Enterpr
 
 | Files | Calendar |
 | --- | --- |
-| ![Files](docs/screenshots/files.png) | ![Calendar](docs/screenshots/calendar.png) |
+| ![Files](docs/screenshots/files.png) | ![Calendar](docs/screenshots/calendar-26.png) |
+
+![CoolCloud 27 beta](docs/screenshots/v27-home.png)
+
+*CoolCloud 27 beta — eight app spaces, a docked sidebar, an autohiding topbar and Cody.*
+
+## Clients and version repositories
+
+| Repository | What it is |
+| --- | --- |
+| [cc26](https://github.com/openhcat/cc26) | The stable 2026 client, supported until 1 January 2029 |
+| [cc27](https://github.com/openhcat/cc27) | The 27 beta client: eight spaces, autohiding topbar and Cody |
+| [CoolCloud-SecureConnect](https://github.com/openhcat/CoolCloud-SecureConnect) | The Rust desktop VPN client with enrollment, PIN gate and autostart |
+| [CoolCloud-Community](https://github.com/openhcat/CoolCloud-Community) | The full application, server and CC NEWS |
 
 ---
 
@@ -261,6 +304,17 @@ EDITION               community or enterprise
 See [`docs/SECURITY.txt`](docs/SECURITY.txt).
 
 ---
+
+## Guides
+
+Step-by-step, written for the person doing the work rather than the person who wrote the code:
+
+- [Set up an organisation](docs/guides/ORGANIZATION-SETUP.md) — workspaces, departments, teams, roles, guests and the first projects
+- [Run CoolCloud Enterprise](docs/guides/ENTERPRISE-DEPLOYMENT.md) — branding, SSO, Defender, SecureConnect, encryption and upgrades
+- [Workspace handbook](docs/guides/WORKSPACE-GUIDE.md) — projects, tasks, views, sprints, goals, docs, chat, automations and intake
+- [Security and compliance](docs/guides/SECURITY-AND-COMPLIANCE.md) — audit, retention, classification, backup and evidence
+- [Clients and enrollment](docs/guides/CLIENTS-AND-ENROLLMENT.md) — desktop, extensions, mobile enrollment and device management
+- [All guides](docs/guides/README.md)
 
 ## Docs
 

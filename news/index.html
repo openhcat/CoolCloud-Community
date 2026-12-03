@@ -42,7 +42,7 @@
       <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
     </div>
     <dl class="statrow">
-      <div><dt>Batches shipped</dt><dd>4 / 10</dd></div>
+      <div><dt>Batches shipped</dt><dd>5 / 10</dd></div>
       <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
       <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
       <div><dt>26 status</dt><dd>Supported</dd></div>
@@ -91,7 +91,13 @@
     <h2>Latest updates</h2>
     <a class="more" href="updates.html">All updates →</a>
   </div>
-  <div class="grid-3"><article class="card update" id="u-2026-12-03-batch-4-the-membership-layer-ships-and-t">
+  <div class="grid-3"><article class="card update" id="u-2026-12-03-batch-5-community-operations-and-separat">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Batch 5: community operations, and separate cc26 and cc27 repositories</h3>
+  </header>
+  <ul class="bullets"><li>Five more apps now carry their own signals and KPIs: <strong>Event operations</strong> flags an event past its date that is still Planning or Ready, and spending above budget; <strong>Neighborhood requests</strong> flags an urgent report that is still unrouted, and a report past its response target; <strong>Nonprofit operations</strong> flags an overdue funder report, spending over the award and a program with no evidence location; <strong>Home inventory</strong> flags an overdue service interval and a warranty closing within 30 days; <strong>Home maintenance</strong> escalates an overdue safety task and warns when a task has no next date.</li><li>The 26 client and the 27 beta are now also published as their own repositories: <strong>cc26</strong> carries the stable 2026 client, <strong>cc27</strong> carries the beta client, and <strong>CoolCloud-SecureConnect</strong> carries the desktop VPN client with its enrollment and PIN gate.</li><li>Repository screenshots were regenerated from the running clients, and the README now links the version repositories and the SecureConnect client.</li><li>No existing record changed shape; the new fields are optional and the five apps keep their old data.</li></ul>
+</article><article class="card update" id="u-2026-12-03-batch-4-the-membership-layer-ships-and-t">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
     <h3>Batch 4: the membership layer ships, and the 50 apps enter the repository</h3>
@@ -103,19 +109,13 @@
     <h3>Security update: keep a self-hosted instance out of search results</h3>
   </header>
   <ul class="bullets"><li>New: <code>/api/*</code> and the public status page at <code>/status</code> now send <code>X-Robots-Tag: noindex, nofollow</code>. A self-hosted instance is not a public publication, and an API path or a status page that ends up in an index tells the world what software is running and when it was last unhealthy.</li><li>The public status page still works for customers and still sends <code>Cache-Control: no-store</code> and <code>Referrer-Policy: no-referrer</code>; only crawler indexing changes.</li><li>Verified on the wire with <code>curl -I</code>: the header appears on <code>/api/...</code> and <code>/status</code>, and neither <code>/</code> nor <code>/v27/</code> gains it, so a site an administrator does publish stays indexable.</li><li>No account, app or file data changed.</li></ul>
-</article><article class="card update" id="u-2026-12-03-security-update-frame-and-form-lockdown-">
-  <header class="update-head">
-    <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
-    <h3>Security update: frame and form lockdown, and an ad-tracking opt-out</h3>
-  </header>
-  <ul class="bullets"><li>New: every response now carries <code>Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'</code>. Only CoolCloud itself can frame a page, an injected <code>&lt;base&gt;</code> tag can no longer re-point relative scripts, plugin objects are refused, and a form cannot post credentials to another origin.</li><li><code>script-src</code> and <code>style-src</code> are deliberately not restricted yet: both clients use inline handlers and styles, so a nonce-based policy is the next step rather than a half-policy that breaks the app.</li><li>New: <code>Permissions-Policy</code> now also sends <code>browsing-topics=(), interest-cohort=(), display-capture=()</code>, so the browser exposes no Topics or cohort signal to this origin and screen capture cannot start without an explicit call.</li><li>Verified on the wire with <code>curl -I</code>: the headers appear on <code>/</code>, <code>/v27/</code>, <code>/26/</code> and API responses, and <code>X-Frame-Options: SAMEORIGIN</code> still covers older browsers.</li><li>No account data, app or file format changed.</li></ul>
 </article></div>
 </section>
 
 <section class="wrap section">
   <div class="section-head">
     <h2>Articles</h2>
-    <span class="pill">Batch 4</span>
+    <span class="pill">Batch 5</span>
   </div>
   <div class="grid-2">
     <a class="card guide" href="article-support-stack.html">
@@ -132,6 +132,11 @@
         <span class="guide-num">Batch 4 · The membership layer</span>
         <h3>The membership layer is billed by the member</h3>
         <p>Community platforms charge for the team, clubs charge for every member, volunteer tools charge for every profile. Five apps in this batch take the member list back to the organisation that owns it.</p>
+        <span class="more">Read →</span>
+      </a><a class="card guide" href="article-community-operations.html">
+        <span class="guide-num">Batch 5 · Community operations</span>
+        <h3>Community operations run on volunteers and receipts</h3>
+        <p>Events take a cut of every ticket, grant tools charge per award, and home inventory apps charge a subscription to remember what you own. Five apps in this batch keep the record and drop the meter.</p>
         <span class="more">Read →</span>
       </a>
   </div>

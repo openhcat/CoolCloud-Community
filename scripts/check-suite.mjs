@@ -43,7 +43,7 @@ const withSignals = configs.filter(([, config]) => typeof config.signal === 'fun
 /* Batches 2-4 ship per-app hooks; batch 1 shipped the shared surface only.
    Fifteen apps is the floor after batch 4, so a config that loses its pair of
    hooks (or a new batch copied without them) fails here. */
-if (withSignals < 15) problems.push(`only ${withSignals} apps have signal/kpis, expected at least 15`);
+if (withSignals < 20) problems.push(`only ${withSignals} apps have signal/kpis, expected at least 20`);
 
 if (problems.length) {
   console.error(`Suite check failed (${problems.length}):`);

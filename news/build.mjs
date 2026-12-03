@@ -84,6 +84,9 @@ const BATCH3 = new Set(['version-compare', 'pdf-tools', 'templates-library', 'me
 /** Batch 4: the membership layer. */
 const BATCH4 = new Set(['customer-training', 'customer-community', 'surveys', 'volunteer-coordinator', 'club-hub']);
 
+/** Batch 5: community operations. */
+const BATCH5 = new Set(['event-operations', 'neighborhood-requests', 'nonprofit-ops', 'home-inventory', 'home-maintenance']);
+
 const PLAN = {
   'file-hub': { w: 1, f: 'Unified index with saved sources, per-source health and a quick "open in" for Collabora and drives.' },
   'pdf-tools': { w: 3, f: 'Background job queue with retry, page thumbnails and a before/after diff of the output.' },
@@ -140,6 +143,18 @@ const PLAN = {
 const CATEGORY_ORDER = ['Files', 'Customers', 'Business operations', 'Community & groups', 'Personal & home', 'Media', 'Self-hosting'];
 
 const UPDATES = [
+  {
+    date: '2026-12-03',
+    dateLabel: '3 December 2026',
+    type: 'Feature',
+    title: 'Batch 5: community operations, and separate cc26 and cc27 repositories',
+    body: [
+      'Five more apps now carry their own signals and KPIs: **Event operations** flags an event past its date that is still Planning or Ready, and spending above budget; **Neighborhood requests** flags an urgent report that is still unrouted, and a report past its response target; **Nonprofit operations** flags an overdue funder report, spending over the award and a program with no evidence location; **Home inventory** flags an overdue service interval and a warranty closing within 30 days; **Home maintenance** escalates an overdue safety task and warns when a task has no next date.',
+      'The 26 client and the 27 beta are now also published as their own repositories: **cc26** carries the stable 2026 client, **cc27** carries the beta client, and **CoolCloud-SecureConnect** carries the desktop VPN client with its enrollment and PIN gate.',
+      'Repository screenshots were regenerated from the running clients, and the README now links the version repositories and the SecureConnect client.',
+      'No existing record changed shape; the new fields are optional and the five apps keep their old data.'
+    ]
+  },
   {
     date: '2026-12-03',
     dateLabel: '3 December 2026',
@@ -419,6 +434,49 @@ const ARTICLES = [
         <li><a href="https://survicate.com/nps-benchmarks" rel="noopener">Survicate &mdash; NPS benchmarks 2026</a></li>
         <li><a href="https://www.simplesat.io/blog/what-is-a-good-csat-and-nps-score" rel="noopener">Simplesat &mdash; CSAT and NPS benchmarks 2026</a></li>
       </ul>`
+  },
+  {
+    slug: 'community-operations',
+    title: 'Community operations run on volunteers and receipts',
+    kicker: 'Batch 5 · Community operations',
+    date: '3 December 2026',
+    summary:
+      'Events take a cut of every ticket, grant tools charge per award, and home inventory apps charge a subscription to remember what you own. Five apps in this batch keep the record and drop the meter.',
+    body: `
+      <p>Community work has a particular shape. A volunteer organises an event, a neighbour reports a broken streetlight, a small nonprofit chases a funder report, and a household tries to remember when the boiler was last serviced. None of that is a full-time job, which is exactly why the software that serves it is priced in a way that assumes it is.</p>
+
+      <h2>Events: the fee is on the ticket</h2>
+      <p>Eventbrite is free to publish and free for free events, then takes 3.7% plus $1.79 per paid ticket and 2.9% payment processing per order, paid by the buyer by default (<a href="https://eventbrite.com/pricing" rel="noopener">Eventbrite pricing</a>). For a community fair with 400 tickets at $10, that is roughly $215 in service fees, or a decision to pass the cost to the people the event exists to serve. The record of who is coming, what it costs and who leads the day should not depend on that transaction.</p>
+
+      <h2>Neighbourhood: there is no rate card</h2>
+      <p>Nextdoor publishes no rate card at all. Its help centre describes pay-as-you-go impressions against a daily budget, or a monthly subscription of the daily budget times 30 with 10% off, and its own guidance suggests $3, $5 or $10 a day &mdash; roughly $90&ndash;$300 a month for a small campaign (<a href="https://skillmammoth.com/blog/nextdoor-ads-cost" rel="noopener">SkillMammoth, 2026</a>). The business page and neighbour recommendations are free. The lesson is not that local reach is expensive; it is that a request tracker should exist outside the advertising product, with a named owner and a response target.</p>
+
+      <h2>Grants: priced per award</h2>
+      <p>Grant management is the clearest per-obligation market. FundMesa lists $129, $499 and $999 a month billed annually, with budget-versus-actual on three active awards at the entry tier (<a href="https://fundmesa.com/pricing" rel="noopener">FundMesa pricing</a>). Instrumentl lists $299, $499 and $999 a month billed annually (<a href="https://www.grantcue.com/blog/grant-management-software-for-nonprofits" rel="noopener">GrantCue comparison, 2026</a>), and GrantCue itself starts free for one user and ten tracked grants, then $49, $109 and $229 a month. A small charity running two grants is paying for capacity it does not have; the alternative is a spreadsheet that nobody reviews until the report is due.</p>
+
+      <h2>Households: a subscription to remember</h2>
+      <p>Home inventory pricing ranges from a one-time $5.99 unlock to HomeZada at $118 a year and Sortly at $49 a month for its Advanced tier; Under My Roof is $34.99 a year and Manifest is $39 a year (<a href="https://manifestme.me/blog/home-inventory-app-tracker" rel="noopener">Manifest comparison, October 2026</a>). The value is real when a pipe bursts and the insurer asks for a model and a receipt. The problem is that the subscription is usually cancelled before that day arrives, and the record goes with it.</p>
+
+      <h2>What batch 5 ships</h2>
+      <ul class="bullets">
+        <li><strong>Event operations</strong> &mdash; expected attendees, venue capacity, budget and spend, permit and plan review. Spending above budget and an event past its date that is still Planning are both called out.</li>
+        <li><strong>Neighborhood requests</strong> &mdash; reported and resolved dates, the responsible authority, a response target and a count of updates sent. An urgent report still sitting in New is a blocking warning.</li>
+        <li><strong>Nonprofit operations</strong> &mdash; funded period, spend against the award, last accepted report and evidence location. An overdue report, an overspend and a program with nowhere to keep its evidence each read differently.</li>
+        <li><strong>Home inventory</strong> &mdash; install date, service interval, last service and receipt link. An overdue service and a warranty closing within 30 days surface before they are urgent.</li>
+        <li><strong>Home maintenance</strong> &mdash; priority, last cost and the next date. Overdue safety work escalates to a blocking signal, and a task with no next date is flagged rather than silently disappearing.</li>
+      </ul>
+
+      <h2>The same rules as the other forty-five</h2>
+      <p>Every one of the fifty apps exports CSV without a plan gate, sorts and remembers its filter, and carries a playbook that says what the fields mean. None of them meters members, tickets, volunteers, grants or household items. The record is small, local and yours; the software's job is to say what needs attention this week and then stop asking for money.</p>
+
+      <h2>Sources</h2>
+      <ul class="bullets tiny">
+        <li><a href="https://eventbrite.com/pricing" rel="noopener">Eventbrite &mdash; organizer pricing and per-ticket fees</a></li>
+        <li><a href="https://skillmammoth.com/blog/nextdoor-ads-cost" rel="noopener">SkillMammoth &mdash; Nextdoor ads cost (2026)</a></li>
+        <li><a href="https://fundmesa.com/pricing" rel="noopener">FundMesa &mdash; grant management pricing</a></li>
+        <li><a href="https://www.grantcue.com/blog/grant-management-software-for-nonprofits" rel="noopener">GrantCue &mdash; grant software prices compared (2026)</a></li>
+        <li><a href="https://manifestme.me/blog/home-inventory-app-tracker" rel="noopener">Manifest &mdash; home inventory app prices and status (October 2026)</a></li>
+      </ul>`
   }
 ];
 
@@ -677,7 +735,7 @@ const HOME = `<section class="hero">
       <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
     </div>
     <dl class="statrow">
-      <div><dt>Batches shipped</dt><dd>4 / 10</dd></div>
+      <div><dt>Batches shipped</dt><dd>5 / 10</dd></div>
       <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
       <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
       <div><dt>26 status</dt><dd>Supported</dd></div>
@@ -732,7 +790,7 @@ const HOME = `<section class="hero">
 <section class="wrap section">
   <div class="section-head">
     <h2>Articles</h2>
-    <span class="pill">Batch 4</span>
+    <span class="pill">Batch 5</span>
   </div>
   <div class="grid-2">
     ${ARTICLES.map(
@@ -819,7 +877,7 @@ const APPS_PAGE = `<section class="wrap page-head">
 
 <section class="wrap section">
   <div class="banner">
-    <b>Batches 1, 2, 3 and 4 are shipped.</b> The shared power layer — CSV export, sort, persisted filters and quick keys — is live in all fifty apps, and the twenty apps marked through Batch 4 now carry their own signals and KPIs. Each update deepens five more.
+    <b>Batches 1, 2, 3, 4 and 5 are shipped.</b> The shared power layer — CSV export, sort, persisted filters and quick keys — is live in all fifty apps, and the twenty-five apps marked through Batch 5 now carry their own signals and KPIs. Each update deepens five more.
   </div>
 </section>
 
@@ -873,7 +931,7 @@ const APPS_PAGE = `<section class="wrap page-head">
         ${APPS.map((app, index) => {
           const plan = PLAN[app.id] || { w: 5, f: 'Shared power layer: export, saved views and audit trail.' };
           const bench = BENCH[app.category] || BY_CATEGORY_FALLBACK;
-          const batch = BATCH4.has(app.id) ? 4 : BATCH3.has(app.id) ? 3 : BATCH2.has(app.id) ? 2 : BATCH1.has(app.id) ? 1 : 0;
+          const batch = BATCH5.has(app.id) ? 5 : BATCH4.has(app.id) ? 4 : BATCH3.has(app.id) ? 3 : BATCH2.has(app.id) ? 2 : BATCH1.has(app.id) ? 1 : 0;
           const shipped = batch ? ` <span class="pill pill-feature">Batch ${batch}</span>` : '';
           return `<tr data-category="${esc(app.category)}" data-wave="${plan.w}" data-search="${esc(
             `${app.title} ${app.category} ${bench.leaders.join(' ')} ${plan.f}`

@@ -1,5 +1,13 @@
 # Changelog
 
+## 27.0.5 — Batch 5: community operations, and one repository per client
+
+- **Five apps deepened** with parity fields, per-app signals and real KPIs: Event operations (attendees, capacity, budget and spend, permit, plan review; over-budget and past-date-still-planning signals; Upcoming and Over budget KPIs), Neighborhood requests (reported and resolved dates, authority, response target, updates sent; unrouted-urgent and past-target signals), Nonprofit operations (funded period, spend against award, last accepted report, evidence location; overdue report, overspend and missing-evidence signals; Reports due 30d KPI), Home inventory (install date, service interval, last service, receipt link; overdue-service and warranty-ending signals) and Home maintenance (priority, last cost, next date; overdue safety work escalates to a blocking signal).
+- **Repositories per client**: `openhcat/cc26` holds the stable 2026 client, `openhcat/cc27` holds the 27 beta client, and `openhcat/CoolCloud-SecureConnect` holds the desktop VPN client. Each has its own README, licence, Pages site and topics.
+- **Screenshots**: `docs/screenshots/dashboard.png`, `files.png`, `calendar.png` and the new `v27-home.png` were regenerated from the running clients; the README links the version repositories.
+- **Builds**: the React/Electron desktop bundle (`desktop/dist`), the UI bundle (`instance/web/ui`), the four extension packages (`extensions/dist`) were rebuilt. SecureConnect's Rust build requires a toolchain that is not on this machine; the source is published and the build command is documented.
+- **CC NEWS**: new article *Community operations run on volunteers and receipts* with five sources, the batch 5 tracker entry and program counter 5 / 10.
+
 ## 27.0.4 — Batch 4: the membership layer, and the suite enters the repository
 
 - **The 50-app suite is tracked**: `web/js/apps/suite.js`, `web/js/apps/suite-phase1.js`, the six config groups in `web/js/apps/suite-phase1/` and `server/api/suite.js` now ship in the repository instead of existing only in the gitignored `instance/`. `web/js/shell.js` registers every catalogue app against the shared surface, `server/index.js` registers the suite API and the public `/status` page, and `node scripts/check-suite.mjs` fails if the suite and `news/data/apps.json` drift or an app loses its pair of hooks.

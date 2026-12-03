@@ -153,12 +153,46 @@ export const COMMUNITY_APPS = {
       text('equipment', 'Equipment', 'Tables, PA, gazebos, power'),
       text('vendors', 'Vendors', 'Caterer, sound, waste'),
       number('volunteers', 'Volunteers needed', 0),
+      number('attendees', 'Expected attendees', 0),
+      number('capacity', 'Venue capacity', 0),
+      number('budget', 'Budget', 0),
+      number('spent', 'Spent so far', 0),
+      text('permit', 'Permit or licence', 'Insurance / road closure / music licence'),
+      date('review', 'Plan review'),
       select('status', 'Status', ['Planning', 'Ready', 'Live', 'Closed', 'Cancelled']),
       area('runbook', 'Runbook and risks', 'Schedule, setup, contacts, weather plan and pack-down')
     ],
     starter: { event: 'Summer community fair', status: 'Planning' },
     related: [{ label: 'Open Calendar', route: 'cc:calendar' }],
-    card: (item) => card(`${item.status || 'Planning'} · ${item.date || 'No date'}`, item.event || 'Untitled event', item.venue || 'No venue recorded', [item.lead && `Lead: ${item.lead}`, item.volunteers && `${item.volunteers} volunteers`].filter(Boolean).join(' · ') || 'No lead'),
+    card: (item) => card(`${item.status || 'Planning'} · ${item.date || 'No date'}`, item.event || 'Untitled event', item.venue || 'No venue recorded', [item.lead && `Lead: ${item.lead}`, item.attendees && `${item.attendees} expected`, item.volunteers && `${item.volunteers} volunteers`].filter(Boolean).join(' · ') || 'No lead'),
+    signal: (item) => {
+      const status = item.status || 'Planning';
+      if (['Closed', 'Cancelled'].includes(status)) return null;
+      const budget = Number(item.budget || 0);
+      const spent = Number(item.spent || 0);
+      if (budget > 0 && spent > budget) return { tone: 'bad', icon: 'fa-solid fa-coins', label: `Over budget by ${spent - budget}` };
+      const since = daysSince(item.date);
+      if (since !== null && since > 0 && ['Planning', 'Ready'].includes(status))
+        return { tone: 'bad', icon: 'fa-regular fa-calendar-xmark', label: `Event date passed ${since} day${since === 1 ? '' : 's'} ago, still ${status}` };
+      if (status === 'Ready' && !item.lead) return { tone: 'bad', icon: 'fa-solid fa-user-shield', label: 'Ready with no event lead' };
+      const until = since === null ? null : -since;
+      if (until !== null && until >= 0 && until <= 14 && status === 'Planning')
+        return { tone: 'warn', icon: 'fa-solid fa-hourglass-half', label: `${until} day${until === 1 ? '' : 's'} out and still Planning` };
+      if (item.permit && !item.review) return { tone: 'warn', icon: 'fa-solid fa-file-shield', label: 'Permit recorded with no review date' };
+      if (status === 'Live') return { tone: 'good', icon: 'fa-solid fa-bullhorn', label: 'Live now' };
+      if (status === 'Ready') return { tone: 'good', icon: 'fa-solid fa-clipboard-check', label: 'Runbook and dependencies confirmed' };
+      return null;
+    },
+    kpis: (rows) => {
+      const events = rows.map((row) => row.data || {});
+      const open = events.filter((event) => !['Closed', 'Cancelled'].includes(event.status || 'Planning'));
+      return [
+        ['Events', rows.length, 'On the operations board'],
+        ['Upcoming', open.filter((event) => (daysSince(event.date) ?? 0) < 0).length, 'Not yet happened'],
+        ['Over budget', open.filter((event) => Number(event.budget || 0) > 0 && Number(event.spent || 0) > Number(event.budget)).length, 'Spent above plan'],
+        ['Volunteers needed', open.reduce((sum, event) => sum + Number(event.volunteers || 0), 0), 'Still to roster']
+      ];
+    },
     guide: guide(
       'An event record is a single source of truth for the day. If the lead is unavailable, the runbook should still tell someone what happens, who is responsible and what to do when it rains.',
       ['Confirm venue access, insurance and any permits before committing to the date.', 'Name one event lead and a backup.'],
@@ -168,7 +202,7 @@ export const COMMUNITY_APPS = {
         ['Write the failure plan', 'Weather, late vendors, lost power and first aid. A short risk note is better than optimism.'],
         ['Close with the numbers', 'After the event, record attendance, incidents and what to change next time.']
       ],
-      [['Status', 'Ready means the runbook and critical dependencies are confirmed; Live is the event itself.'], ['Volunteers needed', 'A planning number, not the actual roster.'], ['Runbook', 'The document someone can run the day from.']],
+      [['Status', 'Ready means the runbook and critical dependencies are confirmed; Live is the event itself.'], ['Volunteers needed', 'A planning number, not the actual roster.'], ['Expected attendees', 'The number the venue, catering and first-aid plan are sized for.'], ['Budget and spent', 'Budget is the approved plan; spent is committed money. Over budget is a warning on the card.'], ['Permit or licence', 'Insurance, road closure or music licence. A permit with no review date is a gap.'], ['Plan review', 'The next date someone rechecks the runbook and dependencies.'], ['Runbook', 'The document someone can run the day from.']],
       'Review the plan weekly until Ready, then run a day-before check and a post-event debrief within a week.',
       ['Do not store attendee medical or payment data in this record.', 'Check accessibility, first aid and safeguarding arrangements.', 'Have a named person empowered to cancel for safety.']
     )
@@ -262,11 +296,43 @@ export const COMMUNITY_APPS = {
       contact('reporter', 'Reported by'),
       contact('owner', 'Owner'),
       select('priority', 'Priority', ['Low', 'Normal', 'High', 'Urgent']),
+      date('reported', 'Reported'),
+      date('resolved', 'Resolved'),
+      text('authority', 'Authority or department', 'Council highways / landlord / parks team'),
+      number('slaDays', 'Response target (days)', 0),
+      number('updates', 'Reporter updates sent', 0),
       select('status', 'Status', ['New', 'In review', 'Scheduled', 'Resolved', 'Closed']),
       area('detail', 'Detail and follow-up', 'What was reported, who was contacted and what happens next')
     ],
     starter: { request: 'Streetlight out on Elm Road', type: 'Maintenance', priority: 'Normal', status: 'New' },
-    card: (item) => card(`${item.type || 'Idea'} · ${item.status || 'New'}`, item.request || 'Untitled request', item.detail || 'No detail recorded', [item.location, item.owner && `Owner: ${item.owner}`].filter(Boolean).join(' · ') || 'No location'),
+    card: (item) => card(`${item.type || 'Idea'} · ${item.status || 'New'}`, item.request || 'Untitled request', item.detail || 'No detail recorded', [item.location, item.reported && `Reported ${item.reported}`, item.owner && `Owner: ${item.owner}`].filter(Boolean).join(' · ') || 'No location'),
+    signal: (item) => {
+      const status = item.status || 'New';
+      if (status === 'Closed') return null;
+      const open = daysSince(item.reported);
+      if (item.priority === 'Urgent' && ['New', 'In review'].includes(status))
+        return { tone: 'bad', icon: 'fa-solid fa-triangle-exclamation', label: 'Urgent safety report not routed' };
+      if (status === 'Resolved' && !item.resolved) return { tone: 'warn', icon: 'fa-solid fa-circle-check', label: 'Resolved without a confirmed date' };
+      const target = Number(item.slaDays || 0);
+      if (open !== null && target > 0 && open > target && status !== 'Resolved')
+        return { tone: 'warn', icon: 'fa-regular fa-clock', label: `${open - target} day${open - target === 1 ? '' : 's'} past the response target` };
+      if (status === 'New') return open !== null && open > 7
+        ? { tone: 'warn', icon: 'fa-solid fa-inbox', label: `Unrouted for ${open} days` }
+        : { tone: 'info', icon: 'fa-solid fa-inbox', label: 'Waiting for triage' };
+      if (status === 'Scheduled') return { tone: 'info', icon: 'fa-regular fa-calendar-check', label: item.authority ? `Scheduled with ${item.authority}` : 'Scheduled, no authority named' };
+      if (status === 'Resolved') return { tone: 'good', icon: 'fa-solid fa-circle-check', label: 'Resolved with the reporter informed' };
+      return null;
+    },
+    kpis: (rows) => {
+      const requests = rows.map((row) => row.data || {});
+      const open = requests.filter((request) => !['Resolved', 'Closed'].includes(request.status || 'New'));
+      return [
+        ['Requests', rows.length, 'Reports on the tracker'],
+        ['Open', open.length, 'Still need action'],
+        ['Urgent open', open.filter((request) => request.priority === 'Urgent').length, 'Safety first'],
+        ['Resolved', requests.filter((request) => request.status === 'Resolved').length, 'Fix confirmed']
+      ];
+    },
     guide: guide(
       'Neighborhood requests need a visible owner and a realistic next step. The tracker is not a complaint box; it is a way to show that a report was received, routed and followed up.',
       ['Decide who can route requests to the responsible council, landlord or volunteer.', 'Set expectations for response times.'],
@@ -276,7 +342,7 @@ export const COMMUNITY_APPS = {
         ['Say what happens next', 'Scheduled needs a date or a named authority. Resolved means the fix is confirmed, not merely reported.'],
         ['Close with a reason', 'Closed can mean duplicate, out of scope or no action. Record why so the same request is not reopened blindly.']
       ],
-      [['Priority', 'Urgent is for immediate safety risk; contact emergency services directly for danger.'], ['Owner', 'The person responsible for the next action, not necessarily the person who fixes it.'], ['Status', 'Resolved is confirmed fixed; Closed is no further action for this tracker.']],
+      [['Priority', 'Urgent is for immediate safety risk; contact emergency services directly for danger.'], ['Owner', 'The person responsible for the next action, not necessarily the person who fixes it.'], ['Reported', 'The date the report arrived, used to measure the response target.'], ['Resolved', 'The date the fix was confirmed, not the date it was scheduled.'], ['Authority or department', 'Who owns the fix: council, landlord, parks team or a named volunteer.'], ['Response target', 'Days the group promises to acknowledge or route a request. Zero means no promise.'], ['Reporter updates sent', 'A count, so a silent tracker is visible.'], ['Status', 'Resolved is confirmed fixed; Closed is no further action for this tracker.']],
       'Triage new reports weekly and review open safety items daily. Close the loop with the reporter when resolved.',
       ['Do not publish a reporter’s personal details.', 'Never use the tracker as an emergency channel.', 'Record only the location detail needed to fix the issue.']
     )
@@ -300,12 +366,45 @@ export const COMMUNITY_APPS = {
       date('deadline', 'Report deadline'),
       contact('owner', 'Program owner'),
       number('volunteers', 'Volunteers', 0),
+      date('start', 'Starts'),
+      date('end', 'Ends'),
+      number('spent', 'Spent to date', 0),
+      date('lastReport', 'Last report sent'),
+      text('evidence', 'Evidence location', 'Protected folder for outcomes and receipts'),
       select('status', 'Status', ['Active', 'Reporting', 'Closed', 'At risk']),
       area('notes', 'Outcomes and obligations', 'Deliverables, reporting requirements and evidence location')
     ],
     starter: { program: 'Youth literacy program', status: 'Active' },
     related: [{ label: 'Open Files', route: 'cc:files' }],
     card: (item) => card(`${item.status || 'Active'} · ${item.funder || 'No funder'}`, item.program || 'Untitled program', item.notes || 'No obligations recorded', [item.amount && `Award ${item.amount}`, item.deadline && `Report ${item.deadline}`].filter(Boolean).join(' · ') || 'No deadline'),
+    signal: (item) => {
+      const status = item.status || 'Active';
+      if (status === 'Closed') return null;
+      if (status === 'At risk') return { tone: 'bad', icon: 'fa-solid fa-triangle-exclamation', label: 'Program at risk, mitigation needs an owner' };
+      const late = daysSince(item.deadline);
+      if (late !== null && late > 0) return { tone: 'bad', icon: 'fa-solid fa-file-circle-exclamation', label: `Report ${late} day${late === 1 ? '' : 's'} overdue` };
+      const amount = Number(item.amount || 0);
+      const spent = Number(item.spent || 0);
+      if (amount > 0 && spent > amount) return { tone: 'warn', icon: 'fa-solid fa-coins', label: `Spent ${spent - amount} over the award` };
+      const due = late === null ? null : -late;
+      if (due !== null && due <= 14) return { tone: 'warn', icon: 'fa-regular fa-clock', label: `Report due in ${due} day${due === 1 ? '' : 's'}` };
+      if (!item.evidence) return { tone: 'warn', icon: 'fa-solid fa-folder-open', label: 'No evidence location recorded' };
+      if (status === 'Reporting') return { tone: 'info', icon: 'fa-solid fa-file-lines', label: 'In the reporting window' };
+      return { tone: 'good', icon: 'fa-solid fa-hand-holding-heart', label: 'Active and reporting on time' };
+    },
+    kpis: (rows) => {
+      const programs = rows.map((row) => row.data || {});
+      const open = programs.filter((program) => (program.status || 'Active') !== 'Closed');
+      return [
+        ['Programs', rows.length, 'Awards and funded work'],
+        ['Active', programs.filter((program) => (program.status || 'Active') === 'Active').length, 'Delivering now'],
+        ['Reports due 30d', open.filter((program) => {
+          const due = daysSince(program.deadline);
+          return due !== null && due >= -30 && due <= 0;
+        }).length, 'In the next month'],
+        ['Awarded', programs.reduce((sum, program) => sum + Number(program.amount || 0), 0), 'Committed funding']
+      ];
+    },
     guide: guide(
       'A grant is a set of promises with a deadline. Track the outcomes, the evidence and the reporting obligation together so the program does not discover a missing document the week before a report is due.',
       ['Read the grant agreement and list every reporting and acknowledgement requirement.', 'Agree who owns the program outcomes and who owns the report.'],
@@ -315,7 +414,7 @@ export const COMMUNITY_APPS = {
         ['Assign one program owner', 'Shared ownership becomes no ownership. The owner is accountable for delivery and reporting.'],
         ['Flag risk early', 'At risk means the program may miss an outcome or compliance requirement. Record the mitigation, not just the concern.']
       ],
-      [['Amount awarded', 'The committed grant or donation, not the amount spent.'], ['Status', 'Reporting means the program is in its reporting window; Closed means obligations are complete.'], ['Notes', 'Deliverables, evidence location and reporting requirements.']],
+      [['Amount awarded', 'The committed grant or donation, not the amount spent.'], ['Spent to date', 'Money committed against the award, so an overspend is visible before the report.'], ['Starts and ends', 'The funded period, which is what the report usually covers.'], ['Last report sent', 'The last accepted submission, not the last draft.'], ['Evidence location', 'Where the outcomes and receipts live. A protected folder, not this free-text field.'], ['Status', 'Reporting means the program is in its reporting window; Closed means obligations are complete.'], ['Notes', 'Deliverables and reporting requirements.']],
       'Review active programs monthly and reporting deadlines quarterly. Start each report at least four weeks before it is due.',
       ['Do not store donor payment details or sensitive beneficiary records here.', 'Keep evidence in a protected folder with access controls.', 'Acknowledge funders exactly as the agreement requires.']
     )

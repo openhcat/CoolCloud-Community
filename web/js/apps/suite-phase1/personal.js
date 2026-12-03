@@ -1,4 +1,4 @@
-import { area, card, contact, date, guide, number, select, text } from './kit.js';
+import { area, card, contact, date, daysSince, guide, number, select, text } from './kit.js';
 
 /** Personal and household operations: the unglamorous work that keeps home running. */
 export const PERSONAL_APPS = {
@@ -18,6 +18,10 @@ export const PERSONAL_APPS = {
       text('brand', 'Brand and model'),
       date('purchased', 'Purchased'),
       date('warranty', 'Warranty until'),
+      date('installed', 'Installed'),
+      number('serviceEvery', 'Service every (months)', 0),
+      date('lastService', 'Last serviced'),
+      text('receipt', 'Receipt or invoice link'),
       text('serial', 'Serial number'),
       text('manual', 'Manual or receipt link'),
       number('value', 'Replacement value', 0),
@@ -26,7 +30,40 @@ export const PERSONAL_APPS = {
     ],
     starter: { item: 'Washing machine', room: 'Utility room', brand: 'Bosch Series 6', status: 'Active' },
     related: [{ label: 'Open Files', route: 'cc:files' }],
-    card: (item) => card(`${item.room || 'Home'} · ${item.status || 'Active'}`, item.item || 'Untitled item', item.brand || 'No brand recorded', [item.warranty && `Warranty ${item.warranty}`, item.value && `Value ${item.value}`].filter(Boolean).join(' · ') || 'No warranty recorded'),
+    card: (item) => card(`${item.room || 'Home'} · ${item.status || 'Active'}`, item.item || 'Untitled item', item.brand || 'No brand recorded', [item.warranty && `Warranty ${item.warranty}`, item.value && `Value ${item.value}`, item.lastService && `Serviced ${item.lastService}`].filter(Boolean).join(' · ') || 'No warranty recorded'),
+    signal: (item) => {
+      const status = item.status || 'Active';
+      if (['Replaced', 'Removed'].includes(status)) return null;
+      if (status === 'Needs service') return { tone: 'warn', icon: 'fa-solid fa-screwdriver-wrench', label: 'Open service issue on a working item' };
+      const every = Number(item.serviceEvery || 0);
+      const sinceService = daysSince(item.lastService);
+      if (every > 0 && sinceService === null) return { tone: 'info', icon: 'fa-solid fa-circle-info', label: 'Service interval set, never logged' };
+      if (every > 0 && sinceService !== null && sinceService > every * 30)
+        return { tone: 'warn', icon: 'fa-regular fa-clock', label: `Service ${sinceService - every * 30} day${sinceService - every * 30 === 1 ? '' : 's'} overdue` };
+      const warranty = daysSince(item.warranty);
+      if (warranty !== null && warranty <= 0 && warranty > -30)
+        return { tone: 'info', icon: 'fa-solid fa-shield-halved', label: `Warranty ends in ${-warranty} day${-warranty === 1 ? '' : 's'}` };
+      if (!item.serial) return { tone: 'info', icon: 'fa-solid fa-barcode', label: 'No serial number recorded' };
+      if (warranty !== null && warranty > 0) return { tone: 'info', icon: 'fa-solid fa-shield-halved', label: 'Warranty expired, keep the receipt' };
+      return { tone: 'good', icon: 'fa-solid fa-couch', label: 'In service with warranty on file' };
+    },
+    kpis: (rows) => {
+      const items = rows.map((row) => row.data || {});
+      const live = items.filter((item) => !['Replaced', 'Removed'].includes(item.status || 'Active'));
+      return [
+        ['Items', rows.length, 'Things worth insuring'],
+        ['Active', live.length, 'Still in the home'],
+        ['Warranty <30d', live.filter((item) => {
+          const warranty = daysSince(item.warranty);
+          return warranty !== null && warranty <= 0 && warranty > -30;
+        }).length, 'Claim window closing'],
+        ['Service due', live.filter((item) => {
+          const every = Number(item.serviceEvery || 0);
+          const since = daysSince(item.lastService);
+          return item.status === 'Needs service' || (every > 0 && since !== null && since > every * 30);
+        }).length, 'Open or overdue']
+      ];
+    },
     guide: guide(
       'A home inventory is insurance evidence and a maintenance memory. Record the things that are expensive, hard to replace or need specialist service — not every mug.',
       ['Photograph the serial plate and keep the receipt with the record.', 'Decide where manuals and receipts live in Files.'],
@@ -36,7 +73,7 @@ export const PERSONAL_APPS = {
         ['Write the service history', 'Record repairs, filter sizes and the tradesperson who did the work. This prevents repeat diagnosis.'],
         ['Retire with evidence', 'When an item is replaced, mark it Replaced and keep the record for warranty or insurance claims.']
       ],
-      [['Serial number', 'Store it here, but keep the purchase receipt in Files rather than pasting sensitive documents into the note.'], ['Replacement value', 'An estimate for insurance, not a resale price.'], ['Status', 'Needs service means the item is still in use but has an open issue.']],
+      [['Serial number', 'Store it here, but keep the purchase receipt in Files rather than pasting sensitive documents into the note.'], ['Replacement value', 'An estimate for insurance, not a resale price.'], ['Installed', 'When the item entered service, which starts the warranty and service clock.'], ['Service every', 'Months between services. Zero means no schedule; the card stays quiet.'], ['Last serviced', 'The last completed service, used to work out whether the interval has passed.'], ['Receipt or invoice link', 'A link to the protected file, never the card number or full receipt image.'], ['Status', 'Needs service means the item is still in use but has an open issue.']],
       'Review warranty expiries monthly and service history when planning seasonal maintenance. Audit the inventory yearly.',
       ['Do not store card numbers or full receipts in this register.', 'Keep serial numbers out of publicly shared exports.', 'Record the exact model before ordering parts.']
     )
@@ -61,12 +98,39 @@ export const PERSONAL_APPS = {
       contact('owner', 'Owner'),
       text('vendor', 'Vendor or tradesperson'),
       number('cost', 'Typical cost', 0),
+      select('priority', 'Priority', ['Safety', 'Routine', 'Cosmetic']),
+      number('lastCost', 'Last cost', 0),
       select('status', 'Status', ['Scheduled', 'Due', 'Overdue', 'Done', 'Skipped']),
       area('instructions', 'Instructions', 'Steps, part numbers and safety notes')
     ],
     starter: { task: 'Replace HVAC filter', area: 'Heating', frequency: 'Quarterly', status: 'Scheduled' },
     related: [{ label: 'Open Calendar', route: 'cc:calendar' }],
-    card: (item) => card(`${item.frequency || 'Seasonal'} · ${item.status || 'Scheduled'}`, item.task || 'Untitled task', item.area || 'No area', [item.nextDue && `Next ${item.nextDue}`, item.owner].filter(Boolean).join(' · ') || 'No next date'),
+    card: (item) => card(`${item.frequency || 'Seasonal'} · ${item.status || 'Scheduled'}`, item.task || 'Untitled task', item.area || 'No area', [item.nextDue && `Next ${item.nextDue}`, item.priority && item.priority !== 'Routine' && item.priority, item.owner].filter(Boolean).join(' · ') || 'No next date'),
+    signal: (item) => {
+      const status = item.status || 'Scheduled';
+      if (status === 'Done') return null;
+      if (status === 'Skipped') return { tone: 'info', icon: 'fa-solid fa-forward', label: 'Skipped, change the cadence if it repeats' };
+      const due = daysSince(item.nextDue);
+      if (!item.owner && item.priority === 'Safety') return { tone: 'bad', icon: 'fa-solid fa-user-shield', label: 'Safety task with no owner' };
+      if (due !== null && due > 0)
+        return { tone: item.priority === 'Safety' ? 'bad' : 'warn', icon: 'fa-solid fa-triangle-exclamation', label: `Overdue ${due} day${due === 1 ? '' : 's'}` };
+      if (due !== null && due >= -7) return { tone: 'warn', icon: 'fa-regular fa-clock', label: `Due in ${-due} day${-due === 1 ? '' : 's'}` };
+      if (!item.nextDue) return { tone: 'info', icon: 'fa-regular fa-calendar', label: 'No next date, this task will disappear' };
+      return null;
+    },
+    kpis: (rows) => {
+      const tasks = rows.map((row) => row.data || {});
+      const open = tasks.filter((task) => !['Done', 'Skipped'].includes(task.status || 'Scheduled'));
+      return [
+        ['Tasks', rows.length, 'Recurring maintenance'],
+        ['Due 30d', open.filter((task) => {
+          const due = daysSince(task.nextDue);
+          return due !== null && due >= -30;
+        }).length, 'In the next month'],
+        ['Overdue', open.filter((task) => (daysSince(task.nextDue) ?? 0) > 0).length, 'Window has passed'],
+        ['Planned cost', tasks.reduce((sum, task) => sum + Number(task.cost || 0), 0), 'Typical cost, not spend']
+      ];
+    },
     guide: guide(
       'Recurring maintenance fails when the next date lives in someone’s head. Put the interval, the last completion and the next due date in one record, with instructions someone else can follow.',
       ['List the tasks that protect safety, warranty or a costly system first.', 'Decide who is responsible when the task is due and you are away.'],
@@ -76,7 +140,7 @@ export const PERSONAL_APPS = {
         ['Log completion immediately', 'Move the last done date and calculate the next due. A task marked done without a next date disappears.'],
         ['Escalate overdue safety work', 'Smoke alarms, gas checks and leaks should never sit in Overdue without an owner.']
       ],
-      [['Frequency', 'One-off tasks belong here too, but do not receive a next due date.'], ['Status', 'Due means it is in the current window; Overdue means the window has passed.'], ['Vendor', 'The person or company to call, not a phone number stored in a note.']],
+      [['Frequency', 'One-off tasks belong here too, but do not receive a next due date.'], ['Priority', 'Safety covers smoke alarms, gas, leaks and anything that can injure; it escalates an overdue task to a blocking warning.'], ['Last cost', 'What the last visit actually cost, so the typical cost can be corrected.'], ['Status', 'Due means it is in the current window; Overdue means the window has passed.'], ['Vendor', 'The person or company to call, not a phone number stored in a note.']],
       'Review the next 30 days weekly and the full seasonal plan at the start of each season. Recheck safety tasks monthly.',
       ['Never attempt gas, electrical or structural work outside your competence.', 'Keep children and pets away from active maintenance areas.', 'Record the exact filter or part size before shopping.']
     )
