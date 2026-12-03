@@ -33,6 +33,7 @@ Then: commit, push to `origin main` (`openhcat/CoolCloud-Community`), and report
 - Both clients keep working: 26 at `/`, 27 at `/v27/`, `/26/` also serves 26.
 - 27 must keep `setShellHost()` registered or its navigation breaks.
 - No new third-party service, dependency or cloud requirement without asking.
+- Commits carry no AI attribution: no co-author trailers and no "generated with" lines.
 - Data is never moved without an export and a rollback path.
 - Every app in the 50 can export CSV; no plan gate on reports.
 - The standing promise: 26 is feature-frozen at the end of 2027 and retired on 1 January 2029.
