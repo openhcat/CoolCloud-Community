@@ -11,7 +11,8 @@
   },
   "scripts": {
     "start": "node bin/coolcloud.js --start",
-    "install-cc": "node bin/coolcloud.js --install"
+    "install-cc": "node bin/coolcloud.js --install",
+    "check-suite": "node scripts/check-suite.mjs"
   },
   "keywords": [
     "self-hosted",

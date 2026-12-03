@@ -20,7 +20,7 @@ Ten batches finish the 50-app program.
 | 1 | Central file hub · Secure sharing · Support portal · Service dashboard · Quality checks | The shared power layer (sort, saved filter, CSV, quick keys) | Done — 3 Dec 2026 |
 | 2 | Help center · Feedback board · Service status page · Resource booking · Backup checklist | The support stack without the per-seat tax | Done — 3 Dec 2026 |
 | 3 | Version comparison · PDF tools · Templates library · Media library · File activity | Documents that review themselves | Done — 3 Dec 2026 |
-| 4 | Customer training · Customer community · Surveys · Volunteer coordinator · Club hub | Learning and membership | |
+| 4 | Customer training · Customer community · Surveys · Volunteer coordinator · Club hub | Learning and membership | Done — 3 Dec 2026 |
 | 5 | Event operations · Neighborhood requests · Nonprofit operations · Home inventory · Home maintenance | Community operations | |
 | 6 | Household chores · Meal planner · Personal admin · Trip organizer · Pet care | The household OS | |
 | 7 | Vehicle manager · Family calendar · Emergency info · Maintenance calendar · Change log | Records that outlive the app | |
@@ -48,6 +48,7 @@ Shared plumbing lives in `instance/web/js/apps/suite.js`: `config.signal(item, i
 | 3 Dec 2026 | `Permissions-Policy`, `Cross-Origin-Opener-Policy`, HSTS behind HTTPS (instance + repo server) | curl headers |
 | 3 Dec 2026 | `Cross-Origin-Resource-Policy: same-origin`, `X-Permitted-Cross-Domain-Policies: none`; session cookies marked `Secure` on direct TLS as well as `X-Forwarded-Proto` | curl headers, `node --check` |
 | 3 Dec 2026 | `Content-Security-Policy` baseline (`frame-ancestors 'self'`, `base-uri 'self'`, `object-src 'none'`, `form-action 'self'`) in both server copies; `Permissions-Policy` adds `browsing-topics=()`, `interest-cohort=()`, `display-capture=()` | curl headers on `/`, `/v27/`, `/26/` |
+| 3 Dec 2026 | `X-Robots-Tag: noindex, nofollow` on `/api/*` and `/status` in both server copies, so a self-hosted instance's API and status page cannot be indexed while published sites stay indexable | curl headers on `/api/...` and `/status` |
 
 Security checklist every cycle: response headers, cookie flags, `no-store` on API, sign-in throttling, origin check on mutations, path traversal, permission checks on suite collections, secrets never in the client bundle.
 
@@ -82,6 +83,7 @@ If a date passes without shipping, ship it first in the next prompt and push the
 
 ## Log
 
+- **3 Dec 2026** — Batch 4 shipped and the suite moved into the repository: training, customer community, surveys, volunteer coordinator and club hub gained parity fields plus `signal` and `kpis` (lapsed certificate, hostless or silent community, closed survey with no responses, scheduled volunteer with pending checks, expired dues or missing consent). `web/js/apps/suite.js`, all fifty configs and `server/api/suite.js` are now tracked, wired into the shell and server, and guarded by `scripts/check-suite.mjs`. CC NEWS gained canonical URLs, Open Graph/Twitter cards, JSON-LD, `sitemap.xml` and `robots.txt`; article *The membership layer is billed by the member* published; Pages enabled with the workflow build type. Security: `X-Robots-Tag: noindex` on API and status. Next feature update due 7 Dec 2026 (CSV import).
 - **3 Dec 2026** — Batch 3 shipped: version comparison, PDF tools, templates library, media library and file activity gained parity fields plus `signal` and `kpis` (overdue decision, failed-twice PDF job, stale approved template, expired licence, unreviewed suspicious activity). Backup checklist now counts a never-restored `Protected` service only as Unproven. Article *Documents that review themselves* published. Security: CSP baseline + ad-tracking opt-out in `Permissions-Policy`. Next feature update due 7 Dec 2026 (CSV import).
 - **3 Dec 2026** — Batch 2 shipped: help center, feedback board, status page, resource booking and backup checklist gained per-app `signal` and `kpis` (overdue review, critical unplanned request, published outage, double booking, unproven restore). Article published. Security: CORP + cross-domain policy headers, Secure cookies on direct TLS.
 - **3 Dec 2026** — 27 beta shipped (new shell at `/v27/`), 26 fixes (docked sidebar, cross-tab idle lock, spotlight removed, TOS gate removed), beta banner + Admin → CoolCloud 27, CC NEWS built and published to Pages, batch 1 power layer (sort, persisted filter, CSV export, quick keys) live in all 50 apps, security headers added.

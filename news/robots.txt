@@ -1,0 +1,5 @@
+# CC NEWS serves the CoolCloud publication at the site root.
+User-agent: *
+Allow: /
+
+Sitemap: https://openhcat.github.io/CoolCloud-Community/sitemap.xml

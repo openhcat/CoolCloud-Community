@@ -19,6 +19,7 @@ import {
   unlockAudio
 } from './core.js';
 import { renderLogin } from './apps/login.js';
+import { PHASE1_APPS } from './apps/suite-phase1.js';
 
 const MODULES = {
   home: () => import('./apps/home.js'),
@@ -46,6 +47,12 @@ const ROUTE_TITLES = {
   store: 'App Store',
   viewer: 'Preview'
 };
+
+/* Phase 1 catalogue apps all mount the advanced suite collection surface. */
+for (const app of PHASE1_APPS) {
+  MODULES[app.id] = () => import('./apps/suite.js');
+  ROUTE_TITLES[app.id] = app.title;
+}
 
 /** Apps that own the whole content area instead of the padded page grid. */
 const FULL_BLEED = new Set(['viewer', 'cc:connect']);

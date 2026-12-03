@@ -17,6 +17,7 @@ import { registerPublicForms, serveFormPage } from './forms.js';
 import { servePublishedSite } from './sitebuilder.js';
 import { registerOffice } from './api/office.js';
 import { registerStudio } from './api/studio.js';
+import { registerSuite, serveStatusPage } from './api/suite.js';
 import { registerTeams } from './api/teams.js';
 import { indexTree, pruneTrash } from './storage.js';
 import { nowISO } from './util.js';
@@ -76,6 +77,7 @@ registerStudio(state.router);
 registerTeams(state.router);
 registerExtras(state.router);
 registerPublicForms(state.router);
+registerSuite(state.router);
 
 /* ------------------------------ static files ----------------------------- */
 
@@ -155,6 +157,12 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
   res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  /* A self-hosted instance is not a publication. Keep API paths and the public
+     status page out of search indexes; published sites and the app stay
+     indexable for administrators who choose to expose them. */
+  if (url.pathname.startsWith('/api/') || url.pathname === '/status' || url.pathname === '/status/') {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
   /* Baseline policy: only this origin may frame a page, inject a base tag,
      load plugin objects or post a form. script-src/style-src stay open until
      the clients move to nonces, because both use inline handlers/styles. */
@@ -184,6 +192,11 @@ const server = http.createServer(async (req, res) => {
         },
         url
       );
+      return;
+    }
+
+    if (url.pathname === '/status' || url.pathname === '/status/') {
+      await serveStatusPage({ req, res, db, cfg });
       return;
     }
 
