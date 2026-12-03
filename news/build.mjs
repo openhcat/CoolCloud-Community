@@ -372,7 +372,7 @@ const HOME = `<section class="hero">
       <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
     </div>
     <dl class="statrow">
-      <div><dt>Revamped so far</dt><dd>5 / 50</dd></div>
+      <div><dt>Batch 1 apps</dt><dd>5 / 50</dd></div>
       <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
       <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
       <div><dt>26 status</dt><dd>Supported</dd></div>
@@ -551,7 +551,7 @@ const APPS_PAGE = `<section class="wrap page-head">
         ${APPS.map((app, index) => {
           const plan = PLAN[app.id] || { w: 5, f: 'Shared power layer: export, saved views and audit trail.' };
           const bench = BENCH[app.category] || BY_CATEGORY_FALLBACK;
-          const shipped = BATCH1.has(app.id) ? ' <span class="pill pill-feature">Shipped</span>' : '';
+          const shipped = BATCH1.has(app.id) ? ' <span class="pill pill-feature">Batch 1</span>' : '';
           return `<tr data-category="${esc(app.category)}" data-wave="${plan.w}" data-search="${esc(
             `${app.title} ${app.category} ${bench.leaders.join(' ')} ${plan.f}`
           ).toLowerCase()}">
