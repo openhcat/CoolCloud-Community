@@ -221,6 +221,10 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 45%, transpar
 .card.guide h3 { margin: 8px 0 6px; }
 .card.guide p { color: var(--dim); font-size: 14px; margin-bottom: 8px; }
 
+.article { padding: clamp(22px, 3vw, 34px); max-width: 820px; margin: 0 auto; }
+.article h2 { margin: 26px 0 10px; font-size: 21px; }
+.article h2:first-child { margin-top: 0; }
+.article p, .article li { font-size: 15.5px; }
 .release { margin-bottom: 16px; }
 .release-head { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
 .release-date { color: var(--dim); font-size: 13px; margin: 2px 0 16px; }

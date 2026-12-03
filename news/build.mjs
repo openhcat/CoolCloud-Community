@@ -66,6 +66,9 @@ const BENCH = {
 /** Batch 1 of ten: the five apps exercised end to end with the power layer. */
 const BATCH1 = new Set(['file-hub', 'secure-sharing', 'support-portal', 'service-dashboard', 'quality-checks']);
 
+/** Batch 2: the support stack, with signals and per-app KPIs. */
+const BATCH2 = new Set(['help-center', 'feedback-board', 'status-page', 'resource-booking', 'backup-checklist']);
+
 const PLAN = {
   'file-hub': { w: 1, f: 'Unified index with saved sources, per-source health and a quick "open in" for Collabora and drives.' },
   'pdf-tools': { w: 3, f: 'Background job queue with retry, page thumbnails and a before/after diff of the output.' },
@@ -126,6 +129,29 @@ const UPDATES = [
     date: '2026-12-03',
     dateLabel: '3 December 2026',
     type: 'Security',
+    title: 'Security update: resource policy, cross-domain policy and TLS-aware cookies',
+    body: [
+      'New: every response now sends `Cross-Origin-Resource-Policy: same-origin` and `X-Permitted-Cross-Domain-Policies: none`, so no other origin can embed or fetch workspace responses and legacy plugins get no cross-domain policy file.',
+      'Session cookies are now marked `Secure` when the server itself is serving TLS, not only when a proxy reported `X-Forwarded-Proto: https` — a direct-TLS deployment can no longer issue a cookie without the flag.',
+      'Unchanged and re-verified: `HttpOnly`, `SameSite=Strict`, `Cache-Control: no-store` on API responses, origin checks on every mutation, and per-address sign-in throttling.',
+      'No account data, app or file format changed.'
+    ]
+  },
+  {
+    date: '2026-12-03',
+    dateLabel: '3 December 2026',
+    type: 'Feature',
+    title: 'Batch 2: the support stack gets signals and real numbers',
+    body: [
+      'Help center, Feedback board, Service status page, Resource booking and Backup checklist now carry per-app `signal` and `kpis` hooks: an overdue article review, a critical unplanned request, a published outage, a double booking and a restore that has never been tested all show on the card itself.',
+      'The KPI panel is per app: published and needing review for the help center, votes and shipped for feedback, components and incidents for status, conflicts for bookings, and unproven restores for backups.',
+      'Read the batch article: [The support stack without the per-seat tax](article-support-stack.html).'
+    ]
+  },
+  {
+    date: '2026-12-03',
+    dateLabel: '3 December 2026',
+    type: 'Security',
     title: 'Security update: stricter responses, safer sessions, clearer policy',
     body: [
       'New: every response now sends `Permissions-Policy` (camera and microphone only for this origin, no geolocation, payment or USB) and `Cross-Origin-Opener-Policy: same-origin`, and `Strict-Transport-Security` whenever the request arrived over HTTPS.',
@@ -181,6 +207,49 @@ const UPDATES = [
       'The revamp program covers the 50 Phase 1 apps, each benchmarked against the tools people actually compare them to — Salesforce, Zendesk, Google Drive, Plex, Eventbrite, Uptime Kuma and the rest.',
       'Every app gets the same power layer: saved views, CSV export everywhere, bulk actions, keyboard shortcuts and an audit trail Cody can read.'
     ]
+  }
+];
+
+const ARTICLES = [
+  {
+    slug: 'support-stack',
+    title: 'The support stack without the per-seat tax',
+    kicker: 'Batch 2 · The support stack',
+    date: '3 December 2026',
+    summary:
+      'Zendesk sells knowledge next to tickets, Canny bills every voter, Statuspage sells the page but not the monitoring. Five apps in this batch are built to close those gaps without a per-seat meter.',
+    body: `
+      <p>Support software is sold in pieces. A knowledge base here, a feedback board there, a status page that tells customers what is broken, a booking calendar for the things people share, and somewhere a spreadsheet proving the backups restore. Each piece is reasonable. Together they are five invoices, five data models and five places where a customer record can disagree with itself.</p>
+
+      <h2>What the leaders actually charge for</h2>
+      <p><strong>Knowledge.</strong> Zendesk keeps its knowledge product inside the service platform, so a team that only wants documentation pays for service infrastructure it does not use; that trade-off is the first thing reviewers mention (<a href="https://better-design.com/blog/knowledge-base-software" rel="noopener">Better Design, 2026</a>). What the product does well is the loop: article, ticket, agent reply, self-service deflection.</p>
+      <p><strong>Feedback.</strong> Canny&rsquo;s portal is the reference: public boards, votes, statuses that notify everyone who voted, a public roadmap and a changelog in the same tool (<a href="https://canny.io/features/portal" rel="noopener">Canny</a>). It also prices by <em>tracked users</em> &mdash; everyone who posts, votes or comments &mdash; so the bill grows with the audience you were trying to listen to.</p>
+      <p><strong>Status.</strong> Atlassian Statuspage is a communication layer: it does not monitor anything itself, and uptime checks, on-call and incident management are separate products or integrations (<a href="https://betterstack.com/community/comparisons/statuspage-vs-instatus/" rel="noopener">Better Stack, 2026</a>). Instatus bundles checks and on-call at a flat rate, which is why smaller teams keep switching.</p>
+      <p><strong>Proof.</strong> Backup vendors have quietly agreed on the real feature: a restore test, not a backup job. AWS Backup schedules restore testing and validates the result, Veeam boots machines from backup in an isolated lab, and the checklists that security teams actually use rotate the sample, record RPO and RTO, and re-test the systems that failed (<a href="https://enterprisetechie.com/backup-restore-testing" rel="noopener">Enterprise Techie, 2026</a>, <a href="https://checkflow.io/templates/information-technology/backup-verification-checklist" rel="noopener">CheckFlow</a>).</p>
+
+      <h2>What batch 2 ships</h2>
+      <ul class="bullets">
+        <li><strong>Help center</strong> &mdash; articles with type, product area, owner and a review date. Every card says out loud when a review is overdue; the KPIs count published, needing review and draft answers instead of four generic totals.</li>
+        <li><strong>Feedback board</strong> &mdash; votes, impact, theme and a status that includes Shipped. A critical request that is still unplanned is flagged on the card, and the KPIs total votes, new, planned and shipped. No voter billing.</li>
+        <li><strong>Service status page</strong> &mdash; components with state, audience, linked incident and the next customer update. A major outage is called a major outage on the card, and an overdue next-update is flagged before a customer notices.</li>
+        <li><strong>Resource booking</strong> &mdash; rooms, tools, vehicles and community spaces. The card detects a double booking on the same resource and date, and the KPI panel counts conflicts so they get fixed before the day.</li>
+        <li><strong>Backup checklist</strong> &mdash; per-service backup target, last backup and <em>last restore test</em>. Anything unproven for 90 days is flagged, and the register reports how many services have never been restored.</li>
+      </ul>
+
+      <h2>What they share</h2>
+      <p>All five run on the same record surface as the other forty-five apps: sort, saved status filter, CSV export of exactly the filtered rows, quick keys, a playbook, and now two hooks &mdash; <code>signal</code> for what needs attention and <code>kpis</code> for the four numbers that matter to that app. That is the difference between fifty apps and fifty <em>useful</em> apps: each one has to know what is wrong with its own data.</p>
+
+      <h2>What we deliberately do not do</h2>
+      <p>No AI capture that reads your support inbox without asking, no per-voter pricing, no subscriber list rented to an email vendor, no monitoring agent phoning home. Cody can read a record &mdash; and asks Defender for permission every single time.</p>
+
+      <h2>Sources</h2>
+      <ul class="bullets tiny">
+        <li><a href="https://better-design.com/blog/knowledge-base-software" rel="noopener">Better Design &mdash; knowledge base software compared (2026)</a></li>
+        <li><a href="https://canny.io/features/portal" rel="noopener">Canny &mdash; customer feedback portal features</a></li>
+        <li><a href="https://betterstack.com/community/comparisons/statuspage-vs-instatus/" rel="noopener">Better Stack &mdash; Statuspage vs Instatus (2026)</a></li>
+        <li><a href="https://enterprisetechie.com/backup-restore-testing" rel="noopener">Enterprise Techie &mdash; backup restore testing checklist (2026)</a></li>
+        <li><a href="https://checkflow.io/templates/information-technology/backup-verification-checklist" rel="noopener">CheckFlow &mdash; backup verification and restore test checklist</a></li>
+      </ul>`
   }
 ];
 
@@ -350,11 +419,24 @@ const updateCard = (entry) => `<article class="card update" id="u-${esc(entry.da
   <ul class="bullets">${entry.body.map((line) => `<li>${inline(line)}</li>`).join('')}</ul>
 </article>`;
 
-/** minimal inline markdown: `code` and **bold** only */
+/** minimal inline markdown: `code`, **bold** and [links](url) */
 function inline(text) {
   return esc(text)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+}
+
+function articlePage(article) {
+  return `<section class="wrap page-head">
+  <p class="kicker">${esc(article.kicker)}</p>
+  <h1>${esc(article.title)}</h1>
+  <p class="lede">${esc(article.summary)}</p>
+  <p class="tiny dim">${esc(article.date)} · CC NEWS</p>
+</section>
+<section class="wrap section">
+  <article class="card article">${article.body}</article>
+</section>`;
 }
 
 /* ----------------------------------------------------------------- pages -- */
@@ -372,7 +454,7 @@ const HOME = `<section class="hero">
       <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
     </div>
     <dl class="statrow">
-      <div><dt>Batch 1 apps</dt><dd>5 / 50</dd></div>
+      <div><dt>Batches shipped</dt><dd>2 / 10</dd></div>
       <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
       <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
       <div><dt>26 status</dt><dd>Supported</dd></div>
@@ -422,6 +504,23 @@ const HOME = `<section class="hero">
     <a class="more" href="updates.html">All updates →</a>
   </div>
   <div class="grid-3">${latestThree.map(updateCard).join('')}</div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Articles</h2>
+    <span class="pill">Batch 2</span>
+  </div>
+  <div class="grid-2">
+    ${ARTICLES.map(
+      (article) => `<a class="card guide" href="article-${article.slug}.html">
+        <span class="guide-num">${esc(article.kicker)}</span>
+        <h3>${esc(article.title)}</h3>
+        <p>${esc(article.summary)}</p>
+        <span class="more">Read →</span>
+      </a>`
+    ).join('')}
+  </div>
 </section>
 
 <section class="wrap section">
@@ -497,7 +596,7 @@ const APPS_PAGE = `<section class="wrap page-head">
 
 <section class="wrap section">
   <div class="banner">
-    <b>Batch 1 of 10 is shipped.</b> The shared power layer — CSV export, sort, persisted filters and quick keys — is live in all fifty apps. Each update deepens five apps, starting with the five marked below.
+    <b>Batches 1 and 2 are shipped.</b> The shared power layer — CSV export, sort, persisted filters and quick keys — is live in all fifty apps, and the five apps marked Batch 2 now carry their own signals and KPIs. Each update deepens five more.
   </div>
 </section>
 
@@ -551,7 +650,11 @@ const APPS_PAGE = `<section class="wrap page-head">
         ${APPS.map((app, index) => {
           const plan = PLAN[app.id] || { w: 5, f: 'Shared power layer: export, saved views and audit trail.' };
           const bench = BENCH[app.category] || BY_CATEGORY_FALLBACK;
-          const shipped = BATCH1.has(app.id) ? ' <span class="pill pill-feature">Batch 1</span>' : '';
+          const shipped = BATCH2.has(app.id)
+            ? ' <span class="pill pill-feature">Batch 2</span>'
+            : BATCH1.has(app.id)
+              ? ' <span class="pill pill-feature">Batch 1</span>'
+              : '';
           return `<tr data-category="${esc(app.category)}" data-wave="${plan.w}" data-search="${esc(
             `${app.title} ${app.category} ${bench.leaders.join(' ')} ${plan.f}`
           ).toLowerCase()}">
@@ -971,6 +1074,10 @@ tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 45%, transpar
 .card.guide h3 { margin: 8px 0 6px; }
 .card.guide p { color: var(--dim); font-size: 14px; margin-bottom: 8px; }
 
+.article { padding: clamp(22px, 3vw, 34px); max-width: 820px; margin: 0 auto; }
+.article h2 { margin: 26px 0 10px; font-size: 21px; }
+.article h2:first-child { margin-top: 0; }
+.article p, .article li { font-size: 15.5px; }
 .release { margin-bottom: 16px; }
 .release-head { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
 .release-date { color: var(--dim); font-size: 13px; margin: 2px 0 16px; }
@@ -1096,7 +1203,16 @@ const written = [
     description: 'What changed in CoolCloud 26 and how long it stays supported.',
     body: page26,
     active: '26.html'
-  })
+  }),
+  ...ARTICLES.map((article) =>
+    page({
+      file: `article-${article.slug}.html`,
+      title: article.title,
+      description: article.summary,
+      body: articlePage(article),
+      active: ''
+    })
+  )
 ];
 
 fs.mkdirSync(path.join(here, 'assets'), { recursive: true });

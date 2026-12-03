@@ -28,7 +28,19 @@
     <button class="chip on" data-filter="all">All</button>
     <button class="chip" data-filter="Security">Security</button><button class="chip" data-filter="Feature">Feature</button><button class="chip" data-filter="Fix">Fix</button><button class="chip" data-filter="Platform">Platform</button>
   </div>
-  <div class="stack" id="update-list"><div data-type="Security"><article class="card update" id="u-2026-12-03-security-update-stricter-responses-safer">
+  <div class="stack" id="update-list"><div data-type="Security"><article class="card update" id="u-2026-12-03-security-update-resource-policy-cross-do">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Security update: resource policy, cross-domain policy and TLS-aware cookies</h3>
+  </header>
+  <ul class="bullets"><li>New: every response now sends <code>Cross-Origin-Resource-Policy: same-origin</code> and <code>X-Permitted-Cross-Domain-Policies: none</code>, so no other origin can embed or fetch workspace responses and legacy plugins get no cross-domain policy file.</li><li>Session cookies are now marked <code>Secure</code> when the server itself is serving TLS, not only when a proxy reported <code>X-Forwarded-Proto: https</code> — a direct-TLS deployment can no longer issue a cookie without the flag.</li><li>Unchanged and re-verified: <code>HttpOnly</code>, <code>SameSite=Strict</code>, <code>Cache-Control: no-store</code> on API responses, origin checks on every mutation, and per-address sign-in throttling.</li><li>No account data, app or file format changed.</li></ul>
+</article></div><div data-type="Feature"><article class="card update" id="u-2026-12-03-batch-2-the-support-stack-gets-signals-a">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Batch 2: the support stack gets signals and real numbers</h3>
+  </header>
+  <ul class="bullets"><li>Help center, Feedback board, Service status page, Resource booking and Backup checklist now carry per-app <code>signal</code> and <code>kpis</code> hooks: an overdue article review, a critical unplanned request, a published outage, a double booking and a restore that has never been tested all show on the card itself.</li><li>The KPI panel is per app: published and needing review for the help center, votes and shipped for feedback, components and incidents for status, conflicts for bookings, and unproven restores for backups.</li><li>Read the batch article: <a href="article-support-stack.html">The support stack without the per-seat tax</a>.</li></ul>
+</article></div><div data-type="Security"><article class="card update" id="u-2026-12-03-security-update-stricter-responses-safer">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
     <h3>Security update: stricter responses, safer sessions, clearer policy</h3>

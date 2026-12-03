@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The support stack without the per-seat tax · CC NEWS</title>
+<meta name="description" content="Zendesk sells knowledge next to tickets, Canny bills every voter, Statuspage sells the page but not the monitoring. Five apps in this batch are built to close those gaps without a per-seat meter." />
+<meta name="color-scheme" content="light dark" />
+<link rel="stylesheet" href="assets/news.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">CC</span><span class="logo-text">CC&nbsp;NEWS<small>CoolCloud, in public</small></span></a>
+    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html">Changelog</a><a href="27.html">CoolCloud 27</a><a href="26.html">CoolCloud 26</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <p class="kicker">Batch 2 · The support stack</p>
+  <h1>The support stack without the per-seat tax</h1>
+  <p class="lede">Zendesk sells knowledge next to tickets, Canny bills every voter, Statuspage sells the page but not the monitoring. Five apps in this batch are built to close those gaps without a per-seat meter.</p>
+  <p class="tiny dim">3 December 2026 · CC NEWS</p>
+</section>
+<section class="wrap section">
+  <article class="card article">
+      <p>Support software is sold in pieces. A knowledge base here, a feedback board there, a status page that tells customers what is broken, a booking calendar for the things people share, and somewhere a spreadsheet proving the backups restore. Each piece is reasonable. Together they are five invoices, five data models and five places where a customer record can disagree with itself.</p>
+
+      <h2>What the leaders actually charge for</h2>
+      <p><strong>Knowledge.</strong> Zendesk keeps its knowledge product inside the service platform, so a team that only wants documentation pays for service infrastructure it does not use; that trade-off is the first thing reviewers mention (<a href="https://better-design.com/blog/knowledge-base-software" rel="noopener">Better Design, 2026</a>). What the product does well is the loop: article, ticket, agent reply, self-service deflection.</p>
+      <p><strong>Feedback.</strong> Canny&rsquo;s portal is the reference: public boards, votes, statuses that notify everyone who voted, a public roadmap and a changelog in the same tool (<a href="https://canny.io/features/portal" rel="noopener">Canny</a>). It also prices by <em>tracked users</em> &mdash; everyone who posts, votes or comments &mdash; so the bill grows with the audience you were trying to listen to.</p>
+      <p><strong>Status.</strong> Atlassian Statuspage is a communication layer: it does not monitor anything itself, and uptime checks, on-call and incident management are separate products or integrations (<a href="https://betterstack.com/community/comparisons/statuspage-vs-instatus/" rel="noopener">Better Stack, 2026</a>). Instatus bundles checks and on-call at a flat rate, which is why smaller teams keep switching.</p>
+      <p><strong>Proof.</strong> Backup vendors have quietly agreed on the real feature: a restore test, not a backup job. AWS Backup schedules restore testing and validates the result, Veeam boots machines from backup in an isolated lab, and the checklists that security teams actually use rotate the sample, record RPO and RTO, and re-test the systems that failed (<a href="https://enterprisetechie.com/backup-restore-testing" rel="noopener">Enterprise Techie, 2026</a>, <a href="https://checkflow.io/templates/information-technology/backup-verification-checklist" rel="noopener">CheckFlow</a>).</p>
+
+      <h2>What batch 2 ships</h2>
+      <ul class="bullets">
+        <li><strong>Help center</strong> &mdash; articles with type, product area, owner and a review date. Every card says out loud when a review is overdue; the KPIs count published, needing review and draft answers instead of four generic totals.</li>
+        <li><strong>Feedback board</strong> &mdash; votes, impact, theme and a status that includes Shipped. A critical request that is still unplanned is flagged on the card, and the KPIs total votes, new, planned and shipped. No voter billing.</li>
+        <li><strong>Service status page</strong> &mdash; components with state, audience, linked incident and the next customer update. A major outage is called a major outage on the card, and an overdue next-update is flagged before a customer notices.</li>
+        <li><strong>Resource booking</strong> &mdash; rooms, tools, vehicles and community spaces. The card detects a double booking on the same resource and date, and the KPI panel counts conflicts so they get fixed before the day.</li>
+        <li><strong>Backup checklist</strong> &mdash; per-service backup target, last backup and <em>last restore test</em>. Anything unproven for 90 days is flagged, and the register reports how many services have never been restored.</li>
+      </ul>
+
+      <h2>What they share</h2>
+      <p>All five run on the same record surface as the other forty-five apps: sort, saved status filter, CSV export of exactly the filtered rows, quick keys, a playbook, and now two hooks &mdash; <code>signal</code> for what needs attention and <code>kpis</code> for the four numbers that matter to that app. That is the difference between fifty apps and fifty <em>useful</em> apps: each one has to know what is wrong with its own data.</p>
+
+      <h2>What we deliberately do not do</h2>
+      <p>No AI capture that reads your support inbox without asking, no per-voter pricing, no subscriber list rented to an email vendor, no monitoring agent phoning home. Cody can read a record &mdash; and asks Defender for permission every single time.</p>
+
+      <h2>Sources</h2>
+      <ul class="bullets tiny">
+        <li><a href="https://better-design.com/blog/knowledge-base-software" rel="noopener">Better Design &mdash; knowledge base software compared (2026)</a></li>
+        <li><a href="https://canny.io/features/portal" rel="noopener">Canny &mdash; customer feedback portal features</a></li>
+        <li><a href="https://betterstack.com/community/comparisons/statuspage-vs-instatus/" rel="noopener">Better Stack &mdash; Statuspage vs Instatus (2026)</a></li>
+        <li><a href="https://enterprisetechie.com/backup-restore-testing" rel="noopener">Enterprise Techie &mdash; backup restore testing checklist (2026)</a></li>
+        <li><a href="https://checkflow.io/templates/information-technology/backup-verification-checklist" rel="noopener">CheckFlow &mdash; backup verification and restore test checklist</a></li>
+      </ul></article>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <b>CC NEWS</b> · Guides, updates and the road to 2029.
+      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the default client, 27 is the beta at <code>/v27/</code>.</p>
+    </div>
+    <div class="foot-links">
+      <a href="updates.html">Updates</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="https://github.com/openhcat/CoolCloud-Community" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/news.js" defer></script>
+</body>
+</html>

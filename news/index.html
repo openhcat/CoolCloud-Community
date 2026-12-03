@@ -28,7 +28,7 @@
       <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
     </div>
     <dl class="statrow">
-      <div><dt>Batch 1 apps</dt><dd>5 / 50</dd></div>
+      <div><dt>Batches shipped</dt><dd>2 / 10</dd></div>
       <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
       <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
       <div><dt>26 status</dt><dd>Supported</dd></div>
@@ -77,25 +77,40 @@
     <h2>Latest updates</h2>
     <a class="more" href="updates.html">All updates →</a>
   </div>
-  <div class="grid-3"><article class="card update" id="u-2026-12-03-security-update-stricter-responses-safer">
+  <div class="grid-3"><article class="card update" id="u-2026-12-03-security-update-resource-policy-cross-do">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Security update: resource policy, cross-domain policy and TLS-aware cookies</h3>
+  </header>
+  <ul class="bullets"><li>New: every response now sends <code>Cross-Origin-Resource-Policy: same-origin</code> and <code>X-Permitted-Cross-Domain-Policies: none</code>, so no other origin can embed or fetch workspace responses and legacy plugins get no cross-domain policy file.</li><li>Session cookies are now marked <code>Secure</code> when the server itself is serving TLS, not only when a proxy reported <code>X-Forwarded-Proto: https</code> — a direct-TLS deployment can no longer issue a cookie without the flag.</li><li>Unchanged and re-verified: <code>HttpOnly</code>, <code>SameSite=Strict</code>, <code>Cache-Control: no-store</code> on API responses, origin checks on every mutation, and per-address sign-in throttling.</li><li>No account data, app or file format changed.</li></ul>
+</article><article class="card update" id="u-2026-12-03-batch-2-the-support-stack-gets-signals-a">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Batch 2: the support stack gets signals and real numbers</h3>
+  </header>
+  <ul class="bullets"><li>Help center, Feedback board, Service status page, Resource booking and Backup checklist now carry per-app <code>signal</code> and <code>kpis</code> hooks: an overdue article review, a critical unplanned request, a published outage, a double booking and a restore that has never been tested all show on the card itself.</li><li>The KPI panel is per app: published and needing review for the help center, votes and shipped for feedback, components and incidents for status, conflicts for bookings, and unproven restores for backups.</li><li>Read the batch article: <a href="article-support-stack.html">The support stack without the per-seat tax</a>.</li></ul>
+</article><article class="card update" id="u-2026-12-03-security-update-stricter-responses-safer">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
     <h3>Security update: stricter responses, safer sessions, clearer policy</h3>
   </header>
   <ul class="bullets"><li>New: every response now sends <code>Permissions-Policy</code> (camera and microphone only for this origin, no geolocation, payment or USB) and <code>Cross-Origin-Opener-Policy: same-origin</code>, and <code>Strict-Transport-Security</code> whenever the request arrived over HTTPS.</li><li>Verified on the wire: <code>/api</code> responses are <code>Cache-Control: no-store</code>, so a shared or kiosk browser cannot replay another account's data from disk.</li><li>Verified on the wire: session cookies are <code>HttpOnly</code>, <code>SameSite=Strict</code>, and <code>Secure</code> whenever the request came over HTTPS.</li><li>Verified on the server: repeated failed sign-ins are counted per address and the address is locked for the configured window before the password is checked.</li><li>No account data, app or file format changed in this update.</li></ul>
-</article><article class="card update" id="u-2026-12-03-batch-1-the-power-layer-lands-in-the-50-">
-  <header class="update-head">
-    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
-    <h3>Batch 1: the power layer lands in the 50 Phase 1 apps</h3>
-  </header>
-  <ul class="bullets"><li>Every Phase 1 app now has a sort control (newest, needs attention first, A–Z), a persisted status filter and a <strong>CSV export</strong> of exactly what is on screen — the export people usually have to pay a plan upgrade for.</li><li>Quick keys: <code>n</code> for a new record, <code>/</code> focuses the filter, <code>e</code> exports, <code>p</code> opens the playbook. They are ignored while typing or while a dialog is open.</li><li>Batch 1 covers Central file hub, Secure sharing, Support portal, Service dashboard and Quality checks; the surface they share is the one all fifty apps use, so the layer arrives everywhere at once.</li><li>Next updates deepen five apps each: parity features first, then the benchmark row on the tracker is marked shipped.</li></ul>
-</article><article class="card update" id="u-2026-12-03-coolcloud-27-beta-is-open-with-a-banner-">
-  <header class="update-head">
-    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
-    <h3>CoolCloud 27 beta is open, with a banner and an admin card in 26</h3>
-  </header>
-  <ul class="bullets"><li>CoolCloud 27 runs at <code>/v27/</code>: eight app spaces, a docked sidebar that never moves, an autohiding topbar, an app menu behind the logo, All apps with pinning, and Cody.</li><li>The 26 workspace now shows a dismissible beta banner above the content, and Admin → CoolCloud 27 explains the beta and can show or hide that banner on the current browser.</li><li>26 stays the default client at <code>/</code>; <code>/26/</code> also serves it. Switching back from 27 is one click in the account menu.</li><li>The service worker is <code>cc-v53</code> and caches both shells.</li></ul>
 </article></div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Articles</h2>
+    <span class="pill">Batch 2</span>
+  </div>
+  <div class="grid-2">
+    <a class="card guide" href="article-support-stack.html">
+        <span class="guide-num">Batch 2 · The support stack</span>
+        <h3>The support stack without the per-seat tax</h3>
+        <p>Zendesk sells knowledge next to tickets, Canny bills every voter, Statuspage sells the page but not the monitoring. Five apps in this batch are built to close those gaps without a per-seat meter.</p>
+        <span class="more">Read →</span>
+      </a>
+  </div>
 </section>
 
 <section class="wrap section">

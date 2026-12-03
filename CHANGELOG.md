@@ -1,5 +1,13 @@
 # Changelog
 
+## 27.0.2 — Batch 2: the support stack
+
+- **Five apps deepened** with per-app signals and real KPIs: Help center (overdue review, drafts, published), Feedback board (critical-unplanned flag, votes, planned, shipped), Service status page (outage banner, overdue next update, components, incidents), Resource booking (double-booking detection, conflicts, awaiting approval) and Backup checklist (restore never tested or unproven for 90 days, unproven count, register size).
+- **Shared suite surface** (`instance/web/js/apps/suite.js`): `config.signal(item, items)` renders a warning strip on the card, `config.kpis(items)` replaces the four default numbers. Month/day arithmetic lives in `suite-phase1/kit.js`.
+- **Security**: `Cross-Origin-Resource-Policy: same-origin` and `X-Permitted-Cross-Domain-Policies: none` on every response in both the running instance and the repo server; session cookies now marked `Secure` on direct TLS as well as behind `X-Forwarded-Proto` (auth and WebAuthn).
+- **CC NEWS**: new article *The support stack without the per-seat tax*, a second update entry for the batch and a security entry, the tracker marks batch 2 and the home page counts both batches.
+- **Plan**: `AGENTS.md` (read every prompt) and `PROJECT-PLAN.md` (cadence, ten batches, security log, four-day feature calendar, article backlog) so each prompt builds five apps, one article and one security update.
+
 ## 27.0.1 — CC NEWS, the app power layer and security headers
 
 - **CC NEWS** (`news/`, published to GitHub Pages by `.github/workflows/pages.yml`): updates, guides, changelog, the 2027–2029 roadmap and the 50-app revamp tracker with the competitor benchmarked for each app.
