@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Changelog · CC NEWS</title>
+<meta name="description" content="CoolCloud 27.0.0 and 2.2.0 release notes, including the fixes that landed in 26." />
+<meta name="color-scheme" content="light dark" />
+<link rel="stylesheet" href="assets/news.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">CC</span><span class="logo-text">CC&nbsp;NEWS<small>CoolCloud, in public</small></span></a>
+    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html" aria-current="page">Changelog</a><a href="27.html">CoolCloud 27</a><a href="26.html">CoolCloud 26</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <p class="kicker">Versions</p>
+  <h1>Changelog</h1>
+  <p class="lede">The full history lives in the repository; these are the entries that matter to people using CoolCloud.</p>
+  <p class="tiny dim">Source of truth: <a href="https://github.com/openhcat/CoolCloud-Community/blob/main/CHANGELOG.md" rel="noopener">CHANGELOG.md</a></p>
+</section>
+
+<section class="wrap section">
+  <article class="card release">
+    <header class="release-head"><h2>27.0.0 — CoolCloud 27 beta</h2><span class="pill">Beta</span></header>
+    <p class="release-date">December 2026</p>
+    <h3>The 27 interface</h3>
+    <ul class="bullets">
+      <li>Eight app spaces — Files, Mail, Calendar, Work, Connect, Customers, Developer and Cody — replace 86 loose entries.</li>
+      <li>A docked sidebar that never moves, and an autohiding topbar for search, notifications, account settings and the app menu.</li>
+      <li>An app space chip next to the logo; the logo opens the app menu with the eight basic apps, pinned apps, All apps, Setup and Lock.</li>
+      <li>All apps page with search, space filters, install state and a pin button on every card; pins persist on the account.</li>
+      <li>Contextual sidebar: opening an app shows only what that app needs, including the real Files trash dialog.</li>
+      <li>Remix Icons across the 27 chrome, menus, Cody, setup and app pages.</li>
+      <li>Cody: one assistant instead of six AI groups, with a Defender permission prompt on every file read and hard refusals on Admin, App Store and permission changes.</li>
+      <li>The setup guide lives inside CoolCloud: identity, starter apps, storage and backups, lock and two-factor, and the Cody provider.</li>
+      <li>Consumer and hobby apps are not surfaced in 27; they stay installed for 26.</li>
+    </ul>
+    <h3>Fixed in 26</h3>
+    <ul class="bullets">
+      <li>Hovering the sidebar edge no longer moves the page.</li>
+      <li>The idle lock works across tabs and locks immediately when a hidden tab is reopened after 15 minutes.</li>
+      <li>The A shortcut and spotlight search are removed; search is a page.</li>
+      <li>The in-app App Developer Terms gate is removed from the publish tab.</li>
+    </ul>
+    <h3>Server</h3>
+    <ul class="bullets">
+      <li>API responses are no-store; response headers include Permissions-Policy and Cross-Origin-Opener-Policy; HSTS is added behind HTTPS; session cookies are Secure on HTTPS.</li>
+      <li>/26/ serves the 26 client; /v27/ and / both keep working.</li>
+    </ul>
+  </article>
+
+  <article class="card release">
+    <header class="release-head"><h2>2.2.0 — Phase 1 catalogue</h2><span class="pill">Stable</span></header>
+    <p class="release-date">Earlier</p>
+    <p>Fifty Community apps promoted from planned catalogue entries to working apps, each with its own manifest, route, collection, playbook, four live KPI cards, filters, search and a starter record. The revamp program picks these fifty up.</p>
+  </article>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <b>CC NEWS</b> · Guides, updates and the road to 2029.
+      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the default client, 27 is the beta at <code>/v27/</code>.</p>
+    </div>
+    <div class="foot-links">
+      <a href="updates.html">Updates</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="https://github.com/openhcat/CoolCloud-Community" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/news.js" defer></script>
+</body>
+</html>

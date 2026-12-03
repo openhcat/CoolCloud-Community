@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Updates · CC NEWS</title>
+<meta name="description" content="Security updates, feature updates and fixes for CoolCloud 26 and 27." />
+<meta name="color-scheme" content="light dark" />
+<link rel="stylesheet" href="assets/news.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">CC</span><span class="logo-text">CC&nbsp;NEWS<small>CoolCloud, in public</small></span></a>
+    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html" aria-current="page">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html">Changelog</a><a href="27.html">CoolCloud 27</a><a href="26.html">CoolCloud 26</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="wrap page-head">
+  <p class="kicker">Feed</p>
+  <h1>Updates</h1>
+  <p class="lede">Security updates, feature updates, fixes and platform notes. Newest first.</p>
+  <div class="legend"><span class="pill pill-security">Security</span><span class="pill pill-feature">Feature</span><span class="pill pill-fix">Fix</span><span class="pill pill-platform">Platform</span></div>
+</section>
+<section class="wrap section">
+  <div class="filters" data-filter-group>
+    <button class="chip on" data-filter="all">All</button>
+    <button class="chip" data-filter="Security">Security</button><button class="chip" data-filter="Feature">Feature</button><button class="chip" data-filter="Fix">Fix</button><button class="chip" data-filter="Platform">Platform</button>
+  </div>
+  <div class="stack" id="update-list"><div data-type="Security"><article class="card update" id="u-2026-12-03-security-update-stricter-responses-safer">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Security update: stricter responses, safer sessions, clearer policy</h3>
+  </header>
+  <ul class="bullets"><li>New: every response now sends <code>Permissions-Policy</code> (camera and microphone only for this origin, no geolocation, payment or USB) and <code>Cross-Origin-Opener-Policy: same-origin</code>, and <code>Strict-Transport-Security</code> whenever the request arrived over HTTPS.</li><li>Verified on the wire: <code>/api</code> responses are <code>Cache-Control: no-store</code>, so a shared or kiosk browser cannot replay another account's data from disk.</li><li>Verified on the wire: session cookies are <code>HttpOnly</code>, <code>SameSite=Strict</code>, and <code>Secure</code> whenever the request came over HTTPS.</li><li>Verified on the server: repeated failed sign-ins are counted per address and the address is locked for the configured window before the password is checked.</li><li>No account data, app or file format changed in this update.</li></ul>
+</article></div><div data-type="Feature"><article class="card update" id="u-2026-12-03-batch-1-the-power-layer-lands-in-the-50-">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Batch 1: the power layer lands in the 50 Phase 1 apps</h3>
+  </header>
+  <ul class="bullets"><li>Every Phase 1 app now has a sort control (newest, needs attention first, A–Z), a persisted status filter and a <strong>CSV export</strong> of exactly what is on screen — the export people usually have to pay a plan upgrade for.</li><li>Quick keys: <code>n</code> for a new record, <code>/</code> focuses the filter, <code>e</code> exports, <code>p</code> opens the playbook. They are ignored while typing or while a dialog is open.</li><li>Batch 1 covers Central file hub, Secure sharing, Support portal, Service dashboard and Quality checks; the surface they share is the one all fifty apps use, so the layer arrives everywhere at once.</li><li>Next updates deepen five apps each: parity features first, then the benchmark row on the tracker is marked shipped.</li></ul>
+</article></div><div data-type="Feature"><article class="card update" id="u-2026-12-03-coolcloud-27-beta-is-open-with-a-banner-">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>CoolCloud 27 beta is open, with a banner and an admin card in 26</h3>
+  </header>
+  <ul class="bullets"><li>CoolCloud 27 runs at <code>/v27/</code>: eight app spaces, a docked sidebar that never moves, an autohiding topbar, an app menu behind the logo, All apps with pinning, and Cody.</li><li>The 26 workspace now shows a dismissible beta banner above the content, and Admin → CoolCloud 27 explains the beta and can show or hide that banner on the current browser.</li><li>26 stays the default client at <code>/</code>; <code>/26/</code> also serves it. Switching back from 27 is one click in the account menu.</li><li>The service worker is <code>cc-v53</code> and caches both shells.</li></ul>
+</article></div><div data-type="Fix"><article class="card update" id="u-2026-12-03-fixes-the-sidebar-stopped-moving-and-the">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-fix">Fix</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Fixes: the sidebar stopped moving, and the idle lock now works across tabs</h3>
+  </header>
+  <ul class="bullets"><li>Hovering the sidebar edge no longer pushes the page: the duplicate hover padding is gone and the rail is docked at 64px.</li><li>The 15-minute idle lock uses a shared activity timestamp, checks while the tab is hidden, and locks the moment you return to a stale tab.</li><li>The A shortcut and the spotlight overlay are removed; search is a normal app page reached from the sidebar, Ctrl K or the topbar.</li><li>The in-app App Developer Terms gate is removed from the App Store publish tab.</li></ul>
+</article></div><div data-type="Platform"><article class="card update" id="u-2026-12-03-cc-news-is-live-and-the-50-app-revamp-pr">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-platform">Platform</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>CC NEWS is live, and the 50-app revamp program starts</h3>
+  </header>
+  <ul class="bullets"><li>This site is the home for guides, updates, the changelog and the plan through 2029.</li><li>The revamp program covers the 50 Phase 1 apps, each benchmarked against the tools people actually compare them to — Salesforce, Zendesk, Google Drive, Plex, Eventbrite, Uptime Kuma and the rest.</li><li>Every app gets the same power layer: saved views, CSV export everywhere, bulk actions, keyboard shortcuts and an audit trail Cody can read.</li></ul>
+</article></div></div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <b>CC NEWS</b> · Guides, updates and the road to 2029.
+      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the default client, 27 is the beta at <code>/v27/</code>.</p>
+    </div>
+    <div class="foot-links">
+      <a href="updates.html">Updates</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="https://github.com/openhcat/CoolCloud-Community" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/news.js" defer></script>
+</body>
+</html>

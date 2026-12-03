@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CoolCloud 27 beta and the road to 2029 · CC NEWS</title>
+<meta name="description" content="CC NEWS: guides, updates, the changelog and the plan through 2029 for CoolCloud 26 and 27." />
+<meta name="color-scheme" content="light dark" />
+<link rel="stylesheet" href="assets/news.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">CC</span><span class="logo-text">CC&nbsp;NEWS<small>CoolCloud, in public</small></span></a>
+    <nav class="nav" aria-label="Sections"><a href="index.html" aria-current="page">Home</a><a href="updates.html">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html">Changelog</a><a href="27.html">CoolCloud 27</a><a href="26.html">CoolCloud 26</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Issue 1 · 3 December 2026</p>
+    <h1>CoolCloud 27 is a beta you can try today. The plan runs to 2029.</h1>
+    <p class="lede">Eight app spaces, a sidebar that stays put, an autohiding topbar, an app menu behind the logo and Cody — one assistant for the whole workspace. 26 keeps working, unchanged, until 27 is required on 1 January 2029.</p>
+    <div class="row">
+      <a class="btn primary" href="27.html">What is in 27</a>
+      <a class="btn" href="roadmap.html">Road to 2029</a>
+      <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
+    </div>
+    <dl class="statrow">
+      <div><dt>Revamped so far</dt><dd>5 / 50</dd></div>
+      <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
+      <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
+      <div><dt>26 status</dt><dd>Supported</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Top story</h2>
+    <a class="more" href="27.html">Everything about 27 →</a>
+  </div>
+  <article class="feature">
+    <div class="feature-body">
+      <p class="kicker">Beta · available now</p>
+      <h3>CoolCloud 27, without the migration</h3>
+      <p>27 is a new shell around the same accounts, files, mail and calendar. Nothing is copied and nothing is locked: sign in at <code>/v27/</code> and you are in the same workspace with the new interface. The 26 client stays at <code>/</code> and <code>/26/</code>, and 27's account menu has a one-click <em>Switch to CoolCloud 26</em>.</p>
+      <p>In 26 you will now see a dismissible beta banner above the content, and admins get <strong>Admin → CoolCloud 27</strong> with the same controls plus the show-again button. Both are per browser, so nobody is forced into a preview they did not ask for.</p>
+      <ul class="checks">
+        <li>Eight spaces: Files, Mail, Calendar, Work, Connect, Customers, Developer, Cody.</li>
+        <li>Contextual sidebar — Files shows files, trash, versions, Defender, blocked and backup.</li>
+        <li>All apps with pinning, an app menu behind the logo, and the setup guide inside the app.</li>
+        <li>Remix Icons across the 27 chrome; the 26 app bodies keep their original icons.</li>
+      </ul>
+    </div>
+    <aside class="feature-side">
+      <div class="card mini">
+        <b>Try it</b>
+        <p>Open <code>/v27/</code> on your own account. The banner in 26 links straight there.</p>
+        <a class="btn small primary" href="https://github.com/openhcat/CoolCloud-Community" rel="noopener">Get CoolCloud</a>
+      </div>
+      <div class="card mini">
+        <b>Stay on 26</b>
+        <p>Dismiss the banner, or hide it for this browser from Admin → CoolCloud 27.</p>
+      </div>
+      <div class="card mini warn">
+        <b>27 required</b>
+        <p>26 stops receiving features after Q4 2027 and is removed on 1 January 2029.</p>
+      </div>
+    </aside>
+  </article>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Latest updates</h2>
+    <a class="more" href="updates.html">All updates →</a>
+  </div>
+  <div class="grid-3"><article class="card update" id="u-2026-12-03-security-update-stricter-responses-safer">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Security update: stricter responses, safer sessions, clearer policy</h3>
+  </header>
+  <ul class="bullets"><li>New: every response now sends <code>Permissions-Policy</code> (camera and microphone only for this origin, no geolocation, payment or USB) and <code>Cross-Origin-Opener-Policy: same-origin</code>, and <code>Strict-Transport-Security</code> whenever the request arrived over HTTPS.</li><li>Verified on the wire: <code>/api</code> responses are <code>Cache-Control: no-store</code>, so a shared or kiosk browser cannot replay another account's data from disk.</li><li>Verified on the wire: session cookies are <code>HttpOnly</code>, <code>SameSite=Strict</code>, and <code>Secure</code> whenever the request came over HTTPS.</li><li>Verified on the server: repeated failed sign-ins are counted per address and the address is locked for the configured window before the password is checked.</li><li>No account data, app or file format changed in this update.</li></ul>
+</article><article class="card update" id="u-2026-12-03-batch-1-the-power-layer-lands-in-the-50-">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>Batch 1: the power layer lands in the 50 Phase 1 apps</h3>
+  </header>
+  <ul class="bullets"><li>Every Phase 1 app now has a sort control (newest, needs attention first, A–Z), a persisted status filter and a <strong>CSV export</strong> of exactly what is on screen — the export people usually have to pay a plan upgrade for.</li><li>Quick keys: <code>n</code> for a new record, <code>/</code> focuses the filter, <code>e</code> exports, <code>p</code> opens the playbook. They are ignored while typing or while a dialog is open.</li><li>Batch 1 covers Central file hub, Secure sharing, Support portal, Service dashboard and Quality checks; the surface they share is the one all fifty apps use, so the layer arrives everywhere at once.</li><li>Next updates deepen five apps each: parity features first, then the benchmark row on the tracker is marked shipped.</li></ul>
+</article><article class="card update" id="u-2026-12-03-coolcloud-27-beta-is-open-with-a-banner-">
+  <header class="update-head">
+    <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
+    <h3>CoolCloud 27 beta is open, with a banner and an admin card in 26</h3>
+  </header>
+  <ul class="bullets"><li>CoolCloud 27 runs at <code>/v27/</code>: eight app spaces, a docked sidebar that never moves, an autohiding topbar, an app menu behind the logo, All apps with pinning, and Cody.</li><li>The 26 workspace now shows a dismissible beta banner above the content, and Admin → CoolCloud 27 explains the beta and can show or hide that banner on the current browser.</li><li>26 stays the default client at <code>/</code>; <code>/26/</code> also serves it. Switching back from 27 is one click in the account menu.</li><li>The service worker is <code>cc-v53</code> and caches both shells.</li></ul>
+</article></div>
+</section>
+
+<section class="wrap section">
+  <div class="deadline">
+    <div>
+      <p class="kicker">Deprecation</p>
+      <h2>27 is required on 1 January 2029</h2>
+      <p>Not a surprise shutdown: 26 is feature-frozen at the end of 2027, goes read-only in 2028, and every account gets a guided migration with an export and a rollback path before the switch. The full schedule, with what happens each quarter, is on the roadmap.</p>
+      <div class="row"><a class="btn primary" href="roadmap.html">Read the schedule</a></div>
+    </div>
+    <ul class="timeline-mini">
+      <li><b>2027 Q1</b><span>27 general availability</span></li>
+      <li><b>2027 Q4</b><span>26 feature freeze</span></li>
+      <li><b>2028 Q1</b><span>27 default for new installs</span></li>
+      <li><b>2028 Q3</b><span>26 read-only</span></li>
+      <li><b>2029 Q1</b><span>27 required</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>The 50-app revamp</h2>
+    <a class="more" href="apps.html">Open the tracker →</a>
+  </div>
+  <p class="section-lede">Every Phase 1 app is measured against the product people compare it to — Salesforce for the CRM objects, Zendesk for support, Google Drive for files, Plex for the media shelf, Eventbrite for events, Uptime Kuma for self-hosting. Parity first, then the things the leaders get wrong: local-first data, export everywhere, and no per-seat paywall on reports. Five apps per update, ten updates, tracked in public.</p>
+  <div class="grid-3">
+    <article class="card">
+          <p class="kicker">Files</p>
+          <h3>Google Drive · Dropbox · SharePoint</h3>
+          <p><strong>What they get right:</strong> Shared drives, version history, link permissions with expiry, instant previews, content search.</p>
+          <p><strong>What people complain about:</strong> Storage pricing, sharing links that quietly stay public, and admin consoles nobody understands.</p>
+          <p class="target"><strong>Our target:</strong> Local-first storage, links that expire by default, and a share page that says in one sentence who can do what.</p>
+        </article><article class="card">
+          <p class="kicker">Customers</p>
+          <h3>Salesforce · Zendesk · Intercom</h3>
+          <p><strong>What they get right:</strong> Pipeline and accounts, SLA timers, macros, CSAT, omnichannel inboxes, workflow automation.</p>
+          <p><strong>What people complain about:</strong> Salesforce is expensive and slow to set up; Zendesk pricing climbs per agent; both need a consultant.</p>
+          <p class="target"><strong>Our target:</strong> The Salesforce objects (lead, account, contact, opportunity) with none of the setup, plus support SLAs and CSAT in the same database.</p>
+        </article><article class="card">
+          <p class="kicker">Self-hosting</p>
+          <h3>Uptime Kuma · Portainer · Home Assistant</h3>
+          <p><strong>What they get right:</strong> Service inventory, reachability checks, change logs, alerting.</p>
+          <p><strong>What people complain about:</strong> Tools that watch but do not record why something changed, or split across five dashboards.</p>
+          <p class="target"><strong>Our target:</strong> Inventory, checks, changes and backup proof in one place, with Cody able to read the trail.</p>
+        </article>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <b>CC NEWS</b> · Guides, updates and the road to 2029.
+      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the default client, 27 is the beta at <code>/v27/</code>.</p>
+    </div>
+    <div class="foot-links">
+      <a href="updates.html">Updates</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="https://github.com/openhcat/CoolCloud-Community" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/news.js" defer></script>
+</body>
+</html>
