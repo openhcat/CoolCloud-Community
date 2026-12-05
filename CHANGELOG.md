@@ -1,5 +1,11 @@
 # Changelog
 
+## 27.0.7 — The 27 client is withdrawn
+
+- **27 is gone**: the `/v27/` client, its shell (`web/js/v27/`), stylesheet (`web/css/v27.css`), page, screenshot and service-worker entries are removed. `/` and `/26/` serve the 26 client, which is the only client again.
+- **The invitation is gone with it**: the 26 workspace no longer shows the 27 beta banner, the rail's rocket link, or the Admin → CoolCloud 27 pane. The 26 stylesheet and shell rules that existed only to carry 27 (the beta banner, the rail link, Connect's adopted rail) are removed as well.
+- **Service worker** `cc-v63` drops the cached 27 shell so an open tab stops serving it from cache.
+
 ## 27.0.6 — The 27 client ships in the repository
 
 - **27 is tracked source now**: `web/v27/index.html`, `web/js/v27/` (shell, registry, route table, Cody, setup), `web/css/v27.css`, the eight design layers it loads, the Remix Icon font, `web/brand/` (the mark and the two edition plates) and `web/wallpapers/` all live in the repository instead of only in the gitignored `instance/`. The app modules 27 mounts came with them: workspace, meet, whiteboards, devices, Defender and the phase 2 flagship configs. `server/index.js` serves a directory's own `index.html`, so `/v27/` loads the 27 shell, and `/26/` serves the 26 client again. `setShellHost()` is in the tracked shell, so one app module navigates under either chrome.

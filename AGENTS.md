@@ -6,7 +6,7 @@ Read this at the start of every task, before touching code. `PROJECT-PLAN.md` ho
 
 | Path | What it is |
 | --- | --- |
-| `instance/` | The running CoolCloud app (gitignored). 26 client at `/`, 27 beta at `/v27/`. Node server on `:8090`, started with `cd instance && node bin/coolcloud.js --start`. |
+| `instance/` | The running CoolCloud app (gitignored). The 26 client at `/`. Node server on `:8090`, started with `cd instance && node bin/coolcloud.js --start`. |
 | `web/js/apps/suite.js` | The shared surface behind the 50 Phase 1 apps: records, filters, CSV export, quick keys, per-app cards and playbooks. Tracked in the repo; mirrored in `instance/` for the running app. |
 | `web/js/apps/suite-phase1/` | The 50 app configs: fields, cards, playbooks, and the `signal`/`kpis` hooks. Tracked. `node scripts/check-suite.mjs` keeps them aligned with `news/data/apps.json`. |
 | `server/api/suite.js` | The suite collection API and public `/status` page, registered in `server/index.js`. |
@@ -30,8 +30,7 @@ Then: commit, push to `origin main` (`openhcat/CoolCloud-Community`), and report
 
 ## Non-negotiables
 
-- Both clients keep working: 26 at `/`, 27 at `/v27/`, `/26/` also serves 26.
-- 27 must keep `setShellHost()` registered or its navigation breaks.
+- The 26 client keeps working at `/`; `/26/` also serves it.
 - No new third-party service, dependency or cloud requirement without asking.
 - Commits carry no AI attribution: no co-author trailers and no "generated with" lines.
 - Data is never moved without an export and a rollback path.
@@ -41,7 +40,7 @@ Then: commit, push to `origin main` (`openhcat/CoolCloud-Community`), and report
 ## How to verify before saying "done"
 
 - `node --check` every touched JS file; `node --check instance/server/index.js`.
-- Restart the server and confirm `/` (26), `/v27/` (27) and `/26/` return 200.
+- Restart the server and confirm `/` and `/26/` return 200.
 - For a suite app: open it, confirm the toolbar, sort, CSV button and cards render, and check the browser console is clean.
 - For CC NEWS: `node news/build.mjs`, then load `http://127.0.0.1:8091/` (static preview) and check the changed pages.
 - State what was not checked. Never claim a visual check that did not happen.

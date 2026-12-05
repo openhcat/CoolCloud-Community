@@ -146,8 +146,7 @@ html[data-theme='dark'],
 
 @supports (corner-shape: squircle) {
   .u1-tile,
-  .u1-avatar,
-  .v27-dock-item {
+  .u1-avatar {
     corner-shape: squircle;
   }
 }

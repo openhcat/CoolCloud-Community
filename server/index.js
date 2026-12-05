@@ -118,8 +118,8 @@ function handleStatic(req, res, url) {
     return true;
   }
 
-  /* CoolCloud 26 stays the default client and 27 is the beta at /v27/.
-     /26/ is the same 26 client for links that name the version. */
+  /* /26/ is an alias for the default client, so links that name the version
+     keep working. */
   if (pathname === '/26' || pathname === '/26/' || pathname === '/26/index.html') {
     serveAsset(req, res, path.join(WEB_ROOT, 'index.html'), 'no-cache');
     return true;
@@ -135,8 +135,7 @@ function handleStatic(req, res, url) {
     sendJson(res, 400, { error: 'Bad path' });
     return true;
   }
-  /* A directory serves its own index, so /v27/ loads the 27 client instead of
-     falling back to the 26 shell. */
+  /* A directory serves its own index instead of falling back to the shell. */
   const target = fs.existsSync(full) && fs.statSync(full).isDirectory() ? path.join(full, 'index.html') : full;
   if (fs.existsSync(target) && fs.statSync(target).isFile()) {
     const cache = relative.startsWith('vendor/') ? 'public, max-age=31536000, immutable' : 'no-cache';

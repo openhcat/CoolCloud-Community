@@ -1,4 +1,4 @@
-const VERSION = 'cc-v62';
+const VERSION = 'cc-v63';
 /* Files that belong to an offline-pinned folder live in their own cache, so
    clearing the shell cache never removes someone's pinned documents. */
 const FILE_CACHE = 'cc-files-v1';
@@ -7,16 +7,6 @@ const SHELL = [
   '/index.html',
   '/26/',
   '/26/index.html',
-  '/v27/',
-  '/v27/index.html',
-  '/css/v27.css',
-  '/vendor/remixicon/remixicon.css',
-  '/vendor/remixicon/remixicon.woff2',
-  '/js/v27/main.js',
-  '/js/v27/registry.js',
-  '/js/v27/modules.js',
-  '/js/v27/cody.js',
-  '/js/v27/setup.js',
   '/offline.html',
   '/manifest.webmanifest',
   '/favicon.svg',
@@ -124,8 +114,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          /* Only the default 27 shell is stored under /index.html, so visiting
-             the 26 client at /26/ cannot overwrite the offline shell. */
+          /* Only the default shell is stored under /index.html, so visiting
+             /26/ cannot overwrite the offline shell. */
           if (url.pathname === '/' || url.pathname === '/index.html') {
             const copy = response.clone();
             caches.open(VERSION).then((cache) => cache.put('/index.html', copy)).catch(() => undefined);

@@ -79,10 +79,6 @@ Community is complete for a small team and permanently free. **CoolCloud Enterpr
 | --- | --- |
 | ![Files](docs/screenshots/files.png) | ![Calendar](docs/screenshots/calendar-26.png) |
 
-![CoolCloud 27 beta](docs/screenshots/v27-home.png)
-
-*CoolCloud 27 beta — eight app spaces, a docked sidebar, an autohiding topbar and Cody.*
-
 <!-- APPS-GALLERY:START -->
 ## Every app, screenshotted
 

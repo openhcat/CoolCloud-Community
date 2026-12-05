@@ -47,7 +47,7 @@ Shared plumbing lives in `instance/web/js/apps/suite.js`: `config.signal(item, i
 | --- | --- | --- |
 | 3 Dec 2026 | `Permissions-Policy`, `Cross-Origin-Opener-Policy`, HSTS behind HTTPS (instance + repo server) | curl headers |
 | 3 Dec 2026 | `Cross-Origin-Resource-Policy: same-origin`, `X-Permitted-Cross-Domain-Policies: none`; session cookies marked `Secure` on direct TLS as well as `X-Forwarded-Proto` | curl headers, `node --check` |
-| 3 Dec 2026 | `Content-Security-Policy` baseline (`frame-ancestors 'self'`, `base-uri 'self'`, `object-src 'none'`, `form-action 'self'`) in both server copies; `Permissions-Policy` adds `browsing-topics=()`, `interest-cohort=()`, `display-capture=()` | curl headers on `/`, `/v27/`, `/26/` |
+| 3 Dec 2026 | `Content-Security-Policy` baseline (`frame-ancestors 'self'`, `base-uri 'self'`, `object-src 'none'`, `form-action 'self'`) in both server copies; `Permissions-Policy` adds `browsing-topics=()`, `interest-cohort=()`, `display-capture=()` | curl headers on `/` and `/26/` |
 | 3 Dec 2026 | `X-Robots-Tag: noindex, nofollow` on `/api/*` and `/status` in both server copies, so a self-hosted instance's API and status page cannot be indexed while published sites stay indexable | curl headers on `/api/...` and `/status` |
 
 Security checklist every cycle: response headers, cookie flags, `no-store` on API, sign-in throttling, origin check on mutations, path traversal, permission checks on suite collections, secrets never in the client bundle.
@@ -61,7 +61,6 @@ One visible capability every four days, taken from the tracker so the plan moves
 | 7 Dec 2026 | CSV **import** for suite collections (round-trip with the new export, dry-run preview) | `suite.js` |
 | 11 Dec 2026 | Saved views (named filter + sort, shared per account) | `suite.js` |
 | 15 Dec 2026 | Bulk select and bulk status change on suite cards | `suite.js` |
-| 19 Dec 2026 | Cody read scopes per app with the Defender prompt on every read | `js/v27/cody.js` |
 | 2027 Q1 | 27 general availability, 26 feature freeze announced | roadmap |
 
 If a date passes without shipping, ship it first in the next prompt and push the calendar forward.
