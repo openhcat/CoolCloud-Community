@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Road to 2029 · CC NEWS</title>
-<meta name="description" content="The quarterly plan from the 27 beta to 1 January 2029, when 27 becomes the only CoolCloud client." />
+<meta name="description" content="The quarterly plan to 1 January 2029, when CoolCloud 26 is retired." />
 <link rel="canonical" href="https://openhcat.github.io/CoolCloud-Community/roadmap.html" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="author" content="CoolCloud" />
@@ -13,12 +13,12 @@
 <meta property="og:site_name" content="CC NEWS" />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:title" content="Road to 2029" />
-<meta property="og:description" content="The quarterly plan from the 27 beta to 1 January 2029, when 27 becomes the only CoolCloud client." />
+<meta property="og:description" content="The quarterly plan to 1 January 2029, when CoolCloud 26 is retired." />
 <meta property="og:url" content="https://openhcat.github.io/CoolCloud-Community/roadmap.html" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Road to 2029" />
-<meta name="twitter:description" content="The quarterly plan from the 27 beta to 1 January 2029, when 27 becomes the only CoolCloud client." />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Road to 2029","url":"https://openhcat.github.io/CoolCloud-Community/roadmap.html","description":"The quarterly plan from the 27 beta to 1 January 2029, when 27 becomes the only CoolCloud client.","isPartOf":{"@type":"WebSite","name":"CC NEWS","url":"https://openhcat.github.io/CoolCloud-Community/index.html"},"publisher":{"@type":"Organization","name":"CoolCloud","url":"https://github.com/openhcat/CoolCloud-Community"},"inLanguage":"en"}</script>
+<meta name="twitter:description" content="The quarterly plan to 1 January 2029, when CoolCloud 26 is retired." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Road to 2029","url":"https://openhcat.github.io/CoolCloud-Community/roadmap.html","description":"The quarterly plan to 1 January 2029, when CoolCloud 26 is retired.","isPartOf":{"@type":"WebSite","name":"CC NEWS","url":"https://openhcat.github.io/CoolCloud-Community/index.html"},"publisher":{"@type":"Organization","name":"CoolCloud","url":"https://github.com/openhcat/CoolCloud-Community"},"inLanguage":"en"}</script>
 <meta name="color-scheme" content="light dark" />
 <link rel="stylesheet" href="assets/news.css" />
 </head>
@@ -27,20 +27,20 @@
 <header class="masthead">
   <div class="wrap masthead-inner">
     <a class="logo" href="index.html"><span class="logo-mark">CC</span><span class="logo-text">CC&nbsp;NEWS<small>CoolCloud, in public</small></span></a>
-    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html" aria-current="page">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html">Changelog</a><a href="27.html">CoolCloud 27</a><a href="26.html">CoolCloud 26</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html" aria-current="page">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html">Changelog</a><a href="26.html">CoolCloud 26</a></nav>
   </div>
 </header>
 <main id="main">
 <section class="wrap page-head">
   <p class="kicker">Plan</p>
   <h1>Road to 2029</h1>
-  <p class="lede">Quarterly, written down, and kept. Security and feature updates ship together; 27 becomes the only client on 1 January 2029.</p>
+  <p class="lede">Quarterly, written down, and kept. Security and feature updates ship together; 26 is retired on 1 January 2029.</p>
 </section>
 
 <section class="wrap section">
   <div class="section-head"><h2>How updates ship</h2></div>
   <div class="grid-4">
-    <article class="card"><h3>Security update</h3><p>Every release carries a security review: dependency checks, header and cookie policy, permission checks on every route, and a written note of what changed.</p></article><article class="card"><h3>Feature update</h3><p>One visible capability per release, chosen from the app tracker so the plan moves forward instead of drifting.</p></article><article class="card"><h3>Bug check</h3><p>Both clients are exercised: 26 at `/`, 27 at `/v27/`, including the shared modules they both use.</p></article><article class="card"><h3>Publish</h3><p>The update lands here, in the changelog, and in the GitHub commit that carries it.</p></article>
+    <article class="card"><h3>Security update</h3><p>Every release carries a security review: dependency checks, header and cookie policy, permission checks on every route, and a written note of what changed.</p></article><article class="card"><h3>Feature update</h3><p>One visible capability per release, chosen from the app tracker so the plan moves forward instead of drifting.</p></article><article class="card"><h3>Bug check</h3><p>The 26 client is exercised at `/` and `/26/`, including the shared modules it mounts.</p></article><article class="card"><h3>Publish</h3><p>The update lands here, in the changelog, and in the GitHub commit that carries it.</p></article>
   </div>
 </section>
 
@@ -49,22 +49,22 @@
   <ol class="roadmap">
     <li>
         <div class="roadmap-when"><b>Now — December 2026</b><span class="tag">Beta</span></div>
-        <ul class="bullets"><li>27 beta at `/v27/` with 26 as the default client.</li><li>Security hardening train: headers, no-store API responses, secure cookies, sign-in throttling.</li><li>Revamp wave 0: the shared power layer designed and the 50-app benchmark written.</li></ul>
+        <ul class="bullets"><li>26 is the only client, served at `/` and `/26/`.</li><li>Security hardening train: headers, no-store API responses, secure cookies, sign-in throttling.</li><li>Revamp wave 0: the shared power layer designed and the 50-app benchmark written.</li></ul>
       </li><li>
-        <div class="roadmap-when"><b>2027 · Q1</b><span class="tag">27 GA</span></div>
-        <ul class="bullets"><li>CoolCloud 27 general availability; 26 keeps receiving fixes only.</li><li>Wave 1 (10 apps): file hub, secure sharing, help center, support portal, feedback, status page, resource booking, quality checks, service dashboard, and the shared power layer.</li><li>Every app gains CSV export, saved views and keyboard shortcuts.</li></ul>
+        <div class="roadmap-when"><b>2027 · Q1</b><span class="tag">Wave 1</span></div>
+        <ul class="bullets"><li>26 keeps receiving features through 2027, then fixes only.</li><li>Wave 1 (10 apps): file hub, secure sharing, help center, support portal, feedback, status page, resource booking, quality checks, service dashboard, and the shared power layer.</li><li>Every app gains CSV export, saved views and keyboard shortcuts.</li></ul>
       </li><li>
         <div class="roadmap-when"><b>2027 · Q2</b><span class="tag">Wave 2</span></div>
-        <ul class="bullets"><li>Backup proof, file activity, service directory, volunteer, club, event operations, nonprofit and surveys revamped.</li><li>Cody gains read access to any record he is granted, with the Defender prompt on every read.</li><li>Mobile shell parity for the eight spaces.</li></ul>
+        <ul class="bullets"><li>Backup proof, file activity, service directory, volunteer, club, event operations, nonprofit and surveys revamped.</li><li>Cody gains read access to any record he is granted, with the Defender prompt on every read.</li><li>Mobile shell parity for the main apps.</li></ul>
       </li><li>
         <div class="roadmap-when"><b>2027 · Q3</b><span class="tag">Waves 3–4</span></div>
         <ul class="bullets"><li>Documents and files power pack: diff review, PDF queue, templates with approval, media renditions.</li><li>Home and family apps get recurring schedules, receipts and shared today lists.</li><li>Public API for suite records with scoped tokens.</li></ul>
       </li><li>
         <div class="roadmap-when"><b>2027 · Q4</b><span class="tag">26 feature freeze</span></div>
-        <ul class="bullets"><li>CoolCloud 26 stops receiving new features; security and data fixes continue.</li><li>27 becomes the recommended client in every guide, installer and the admin console.</li><li>Wave 5 (media shelf) begins.</li></ul>
+        <ul class="bullets"><li>CoolCloud 26 stops receiving new features; security and data fixes continue.</li><li>Wave 5 (media shelf) begins.</li></ul>
       </li><li>
-        <div class="roadmap-when"><b>2028 · Q1</b><span class="tag">27 default</span></div>
-        <ul class="bullets"><li>New installations open 27 by default; 26 remains installed and reachable at `/26/`.</li><li>One-time migration assistant for pinned apps, saved views and dashboard layouts.</li><li>Security update cadence: monthly, plus out-of-band patches within 72 hours for critical issues.</li></ul>
+        <div class="roadmap-when"><b>2028 · Q1</b><span class="tag">Maintenance</span></div>
+        <ul class="bullets"><li>26 remains the client at `/` and `/26/`, with security and data fixes only.</li><li>Pinned apps, saved views and dashboard layouts stay as they are; nothing needs migrating.</li><li>Security update cadence: monthly, plus out-of-band patches within 72 hours for critical issues.</li></ul>
       </li><li>
         <div class="roadmap-when"><b>2028 · Q2–Q3</b><span class="tag">Completion</span></div>
         <ul class="bullets"><li>All 50 apps complete the revamp rubric: parity features, local-first behaviour, export, audit trail and Cody access.</li><li>Competitive reviews re-run against each category leader; gaps go on the public board.</li><li>26 enters read-only mode for new records, with export tools.</li></ul>
@@ -72,8 +72,8 @@
         <div class="roadmap-when"><b>2028 · Q4</b><span class="tag">Deprecation notice</span></div>
         <ul class="bullets"><li>Formal notice: 26 is removed on 1 January 2029.</li><li>Migration window with a guided export, verification report and rollback instructions.</li><li>26 receives security fixes only.</li></ul>
       </li><li>
-        <div class="roadmap-when"><b>2029 · 1 January</b><span class="tag">27 required</span></div>
-        <ul class="bullets"><li>CoolCloud 27 is the only client. The 26 bundle is no longer shipped or supported.</li><li>Every existing account is already migrated; the 26 files stay published for archival reading.</li><li>The revamp program continues against the next benchmark round.</li></ul>
+        <div class="roadmap-when"><b>2029 · 1 January</b><span class="tag">26 retired</span></div>
+        <ul class="bullets"><li>CoolCloud 26 is retired. The 26 bundle is no longer shipped or supported.</li><li>The 26 files stay published for archival reading.</li><li>The revamp program continues against the next benchmark round.</li></ul>
       </li>
   </ol>
 </section>
@@ -95,7 +95,7 @@
   <div class="wrap foot-inner">
     <div>
       <b>CC NEWS</b> · Guides, updates and the road to 2029.
-      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the default client, 27 is the beta at <code>/v27/</code>.</p>
+      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the only client, served at <code>/</code> and <code>/26/</code>.</p>
     </div>
     <div class="foot-links">
       <a href="updates.html">Updates</a>

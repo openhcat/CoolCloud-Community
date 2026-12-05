@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Changelog · CC NEWS</title>
-<meta name="description" content="CoolCloud 27.0.0 and 2.2.0 release notes, including the fixes that landed in 26." />
+<meta name="description" content="Release notes from 2.2.0 to today, including the fixes that landed in 26." />
 <link rel="canonical" href="https://openhcat.github.io/CoolCloud-Community/changelog.html" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="author" content="CoolCloud" />
@@ -13,12 +13,12 @@
 <meta property="og:site_name" content="CC NEWS" />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:title" content="Changelog" />
-<meta property="og:description" content="CoolCloud 27.0.0 and 2.2.0 release notes, including the fixes that landed in 26." />
+<meta property="og:description" content="Release notes from 2.2.0 to today, including the fixes that landed in 26." />
 <meta property="og:url" content="https://openhcat.github.io/CoolCloud-Community/changelog.html" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Changelog" />
-<meta name="twitter:description" content="CoolCloud 27.0.0 and 2.2.0 release notes, including the fixes that landed in 26." />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Changelog","url":"https://openhcat.github.io/CoolCloud-Community/changelog.html","description":"CoolCloud 27.0.0 and 2.2.0 release notes, including the fixes that landed in 26.","isPartOf":{"@type":"WebSite","name":"CC NEWS","url":"https://openhcat.github.io/CoolCloud-Community/index.html"},"publisher":{"@type":"Organization","name":"CoolCloud","url":"https://github.com/openhcat/CoolCloud-Community"},"inLanguage":"en"}</script>
+<meta name="twitter:description" content="Release notes from 2.2.0 to today, including the fixes that landed in 26." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Changelog","url":"https://openhcat.github.io/CoolCloud-Community/changelog.html","description":"Release notes from 2.2.0 to today, including the fixes that landed in 26.","isPartOf":{"@type":"WebSite","name":"CC NEWS","url":"https://openhcat.github.io/CoolCloud-Community/index.html"},"publisher":{"@type":"Organization","name":"CoolCloud","url":"https://github.com/openhcat/CoolCloud-Community"},"inLanguage":"en"}</script>
 <meta name="color-scheme" content="light dark" />
 <link rel="stylesheet" href="assets/news.css" />
 </head>
@@ -27,7 +27,7 @@
 <header class="masthead">
   <div class="wrap masthead-inner">
     <a class="logo" href="index.html"><span class="logo-mark">CC</span><span class="logo-text">CC&nbsp;NEWS<small>CoolCloud, in public</small></span></a>
-    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html" aria-current="page">Changelog</a><a href="27.html">CoolCloud 27</a><a href="26.html">CoolCloud 26</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html" aria-current="page">Changelog</a><a href="26.html">CoolCloud 26</a></nav>
   </div>
 </header>
 <main id="main">
@@ -40,8 +40,9 @@
 
 <section class="wrap section">
   <article class="card release">
-    <header class="release-head"><h2>27.0.0 — CoolCloud 27 beta</h2><span class="pill">Beta</span></header>
+    <header class="release-head"><h2>27.0.0 — CoolCloud 27 beta (withdrawn)</h2><span class="pill">Withdrawn</span></header>
     <p class="release-date">December 2026</p>
+    <p><strong>Withdrawn December 2026.</strong> The 27 client is no longer served and 26 is the only client again. Nothing was migrated, so nothing has to be undone.</p>
     <h3>The 27 interface</h3>
     <ul class="bullets">
       <li>Eight app spaces — Files, Mail, Calendar, Work, Connect, Customers, Developer and Cody — replace 86 loose entries.</li>
@@ -64,7 +65,7 @@
     <h3>Server</h3>
     <ul class="bullets">
       <li>API responses are no-store; response headers include Permissions-Policy and Cross-Origin-Opener-Policy; HSTS is added behind HTTPS; session cookies are Secure on HTTPS.</li>
-      <li>/26/ serves the 26 client; /v27/ and / both keep working.</li>
+      <li>/26/ serves the 26 client; / also keeps working.</li>
     </ul>
   </article>
 
@@ -79,7 +80,7 @@
   <div class="wrap foot-inner">
     <div>
       <b>CC NEWS</b> · Guides, updates and the road to 2029.
-      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the default client, 27 is the beta at <code>/v27/</code>.</p>
+      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the only client, served at <code>/</code> and <code>/26/</code>.</p>
     </div>
     <div class="foot-links">
       <a href="updates.html">Updates</a>

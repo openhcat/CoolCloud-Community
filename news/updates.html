@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Updates · CC NEWS</title>
-<meta name="description" content="Security updates, feature updates and fixes for CoolCloud 26 and 27." />
+<meta name="description" content="Security updates, feature updates and fixes for CoolCloud 26." />
 <link rel="canonical" href="https://openhcat.github.io/CoolCloud-Community/updates.html" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="author" content="CoolCloud" />
@@ -13,12 +13,12 @@
 <meta property="og:site_name" content="CC NEWS" />
 <meta property="og:locale" content="en_GB" />
 <meta property="og:title" content="Updates" />
-<meta property="og:description" content="Security updates, feature updates and fixes for CoolCloud 26 and 27." />
+<meta property="og:description" content="Security updates, feature updates and fixes for CoolCloud 26." />
 <meta property="og:url" content="https://openhcat.github.io/CoolCloud-Community/updates.html" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Updates" />
-<meta name="twitter:description" content="Security updates, feature updates and fixes for CoolCloud 26 and 27." />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Updates","url":"https://openhcat.github.io/CoolCloud-Community/updates.html","description":"Security updates, feature updates and fixes for CoolCloud 26 and 27.","isPartOf":{"@type":"WebSite","name":"CC NEWS","url":"https://openhcat.github.io/CoolCloud-Community/index.html"},"publisher":{"@type":"Organization","name":"CoolCloud","url":"https://github.com/openhcat/CoolCloud-Community"},"inLanguage":"en"}</script>
+<meta name="twitter:description" content="Security updates, feature updates and fixes for CoolCloud 26." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Updates","url":"https://openhcat.github.io/CoolCloud-Community/updates.html","description":"Security updates, feature updates and fixes for CoolCloud 26.","isPartOf":{"@type":"WebSite","name":"CC NEWS","url":"https://openhcat.github.io/CoolCloud-Community/index.html"},"publisher":{"@type":"Organization","name":"CoolCloud","url":"https://github.com/openhcat/CoolCloud-Community"},"inLanguage":"en"}</script>
 <meta name="color-scheme" content="light dark" />
 <link rel="stylesheet" href="assets/news.css" />
 </head>
@@ -27,7 +27,7 @@
 <header class="masthead">
   <div class="wrap masthead-inner">
     <a class="logo" href="index.html"><span class="logo-mark">CC</span><span class="logo-text">CC&nbsp;NEWS<small>CoolCloud, in public</small></span></a>
-    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html" aria-current="page">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html">Changelog</a><a href="27.html">CoolCloud 27</a><a href="26.html">CoolCloud 26</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="index.html">Home</a><a href="updates.html" aria-current="page">Updates</a><a href="apps.html">50-app program</a><a href="roadmap.html">Road to 2029</a><a href="guides.html">Guides</a><a href="changelog.html">Changelog</a><a href="26.html">CoolCloud 26</a></nav>
   </div>
 </header>
 <main id="main">
@@ -59,13 +59,13 @@
     <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
     <h3>Security update: keep a self-hosted instance out of search results</h3>
   </header>
-  <ul class="bullets"><li>New: <code>/api/*</code> and the public status page at <code>/status</code> now send <code>X-Robots-Tag: noindex, nofollow</code>. A self-hosted instance is not a public publication, and an API path or a status page that ends up in an index tells the world what software is running and when it was last unhealthy.</li><li>The public status page still works for customers and still sends <code>Cache-Control: no-store</code> and <code>Referrer-Policy: no-referrer</code>; only crawler indexing changes.</li><li>Verified on the wire with <code>curl -I</code>: the header appears on <code>/api/...</code> and <code>/status</code>, and neither <code>/</code> nor <code>/v27/</code> gains it, so a site an administrator does publish stays indexable.</li><li>No account, app or file data changed.</li></ul>
+  <ul class="bullets"><li>New: <code>/api/*</code> and the public status page at <code>/status</code> now send <code>X-Robots-Tag: noindex, nofollow</code>. A self-hosted instance is not a public publication, and an API path or a status page that ends up in an index tells the world what software is running and when it was last unhealthy.</li><li>The public status page still works for customers and still sends <code>Cache-Control: no-store</code> and <code>Referrer-Policy: no-referrer</code>; only crawler indexing changes.</li><li>Verified on the wire with <code>curl -I</code>: the header appears on <code>/api/...</code> and <code>/status</code>, and neither <code>/</code> nor <code>/26/</code> gains it, so a site an administrator does publish stays indexable.</li><li>No account, app or file data changed.</li></ul>
 </article></div><div data-type="Security"><article class="card update" id="u-2026-12-03-security-update-frame-and-form-lockdown-">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-security">Security</span><time datetime="2026-12-03">3 December 2026</time></div>
     <h3>Security update: frame and form lockdown, and an ad-tracking opt-out</h3>
   </header>
-  <ul class="bullets"><li>New: every response now carries <code>Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'</code>. Only CoolCloud itself can frame a page, an injected <code>&lt;base&gt;</code> tag can no longer re-point relative scripts, plugin objects are refused, and a form cannot post credentials to another origin.</li><li><code>script-src</code> and <code>style-src</code> are deliberately not restricted yet: both clients use inline handlers and styles, so a nonce-based policy is the next step rather than a half-policy that breaks the app.</li><li>New: <code>Permissions-Policy</code> now also sends <code>browsing-topics=(), interest-cohort=(), display-capture=()</code>, so the browser exposes no Topics or cohort signal to this origin and screen capture cannot start without an explicit call.</li><li>Verified on the wire with <code>curl -I</code>: the headers appear on <code>/</code>, <code>/v27/</code>, <code>/26/</code> and API responses, and <code>X-Frame-Options: SAMEORIGIN</code> still covers older browsers.</li><li>No account data, app or file format changed.</li></ul>
+  <ul class="bullets"><li>New: every response now carries <code>Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'</code>. Only CoolCloud itself can frame a page, an injected <code>&lt;base&gt;</code> tag can no longer re-point relative scripts, plugin objects are refused, and a form cannot post credentials to another origin.</li><li><code>script-src</code> and <code>style-src</code> are deliberately not restricted yet: both clients use inline handlers and styles, so a nonce-based policy is the next step rather than a half-policy that breaks the app.</li><li>New: <code>Permissions-Policy</code> now also sends <code>browsing-topics=(), interest-cohort=(), display-capture=()</code>, so the browser exposes no Topics or cohort signal to this origin and screen capture cannot start without an explicit call.</li><li>Verified on the wire with <code>curl -I</code>: the headers appear on <code>/</code>, <code>/26/</code> and API responses, and <code>X-Frame-Options: SAMEORIGIN</code> still covers older browsers.</li><li>No account data, app or file format changed.</li></ul>
 </article></div><div data-type="Feature"><article class="card update" id="u-2026-12-03-batch-3-documents-that-review-themselves">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
@@ -96,12 +96,12 @@
     <h3>Batch 1: the power layer lands in the 50 Phase 1 apps</h3>
   </header>
   <ul class="bullets"><li>Every Phase 1 app now has a sort control (newest, needs attention first, A–Z), a persisted status filter and a <strong>CSV export</strong> of exactly what is on screen — the export people usually have to pay a plan upgrade for.</li><li>Quick keys: <code>n</code> for a new record, <code>/</code> focuses the filter, <code>e</code> exports, <code>p</code> opens the playbook. They are ignored while typing or while a dialog is open.</li><li>Batch 1 covers Central file hub, Secure sharing, Support portal, Service dashboard and Quality checks; the surface they share is the one all fifty apps use, so the layer arrives everywhere at once.</li><li>Next updates deepen five apps each: parity features first, then the benchmark row on the tracker is marked shipped.</li></ul>
-</article></div><div data-type="Feature"><article class="card update" id="u-2026-12-03-coolcloud-27-beta-is-open-with-a-banner-">
+</article></div><div data-type="Feature"><article class="card update" id="u-2026-12-03-coolcloud-27-beta-opened-then-was-withdr">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-feature">Feature</span><time datetime="2026-12-03">3 December 2026</time></div>
-    <h3>CoolCloud 27 beta is open, with a banner and an admin card in 26</h3>
+    <h3>CoolCloud 27 beta opened, then was withdrawn</h3>
   </header>
-  <ul class="bullets"><li>CoolCloud 27 runs at <code>/v27/</code>: eight app spaces, a docked sidebar that never moves, an autohiding topbar, an app menu behind the logo, All apps with pinning, and Cody.</li><li>The 26 workspace now shows a dismissible beta banner above the content, and Admin → CoolCloud 27 explains the beta and can show or hide that banner on the current browser.</li><li>26 stays the default client at <code>/</code>; <code>/26/</code> also serves it. Switching back from 27 is one click in the account menu.</li><li>The service worker is <code>cc-v53</code> and caches both shells.</li></ul>
+  <ul class="bullets"><li>CoolCloud 27 was published as a beta: eight app spaces, a docked sidebar, an autohiding topbar, an app menu behind the logo, All apps with pinning, and Cody.</li><li>It was withdrawn in December 2026 before release. The 27 client, its page and every link to it are removed; 26 is the only client and nothing was migrated, so there is nothing to undo.</li><li>26 stays the client at <code>/</code>; <code>/26/</code> also serves it. The service worker is <code>cc-v63</code>.</li></ul>
 </article></div><div data-type="Fix"><article class="card update" id="u-2026-12-03-fixes-the-sidebar-stopped-moving-and-the">
   <header class="update-head">
     <div class="update-meta"><span class="pill pill-fix">Fix</span><time datetime="2026-12-03">3 December 2026</time></div>
@@ -121,7 +121,7 @@
   <div class="wrap foot-inner">
     <div>
       <b>CC NEWS</b> · Guides, updates and the road to 2029.
-      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the default client, 27 is the beta at <code>/v27/</code>.</p>
+      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the only client, served at <code>/</code> and <code>/26/</code>.</p>
     </div>
     <div class="foot-links">
       <a href="updates.html">Updates</a>

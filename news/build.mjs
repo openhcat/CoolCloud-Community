@@ -175,7 +175,7 @@ const UPDATES = [
     body: [
       'New: `/api/*` and the public status page at `/status` now send `X-Robots-Tag: noindex, nofollow`. A self-hosted instance is not a public publication, and an API path or a status page that ends up in an index tells the world what software is running and when it was last unhealthy.',
       'The public status page still works for customers and still sends `Cache-Control: no-store` and `Referrer-Policy: no-referrer`; only crawler indexing changes.',
-      'Verified on the wire with `curl -I`: the header appears on `/api/...` and `/status`, and neither `/` nor `/v27/` gains it, so a site an administrator does publish stays indexable.',
+      'Verified on the wire with `curl -I`: the header appears on `/api/...` and `/status`, and neither `/` nor `/26/` gains it, so a site an administrator does publish stays indexable.',
       'No account, app or file data changed.'
     ]
   },
@@ -188,7 +188,7 @@ const UPDATES = [
       'New: every response now carries `Content-Security-Policy: frame-ancestors \'self\'; base-uri \'self\'; object-src \'none\'; form-action \'self\'`. Only CoolCloud itself can frame a page, an injected `<base>` tag can no longer re-point relative scripts, plugin objects are refused, and a form cannot post credentials to another origin.',
       '`script-src` and `style-src` are deliberately not restricted yet: both clients use inline handlers and styles, so a nonce-based policy is the next step rather than a half-policy that breaks the app.',
       'New: `Permissions-Policy` now also sends `browsing-topics=(), interest-cohort=(), display-capture=()`, so the browser exposes no Topics or cohort signal to this origin and screen capture cannot start without an explicit call.',
-      'Verified on the wire with `curl -I`: the headers appear on `/`, `/v27/`, `/26/` and API responses, and `X-Frame-Options: SAMEORIGIN` still covers older browsers.',
+      'Verified on the wire with `curl -I`: the headers appear on `/`, `/26/` and API responses, and `X-Frame-Options: SAMEORIGIN` still covers older browsers.',
       'No account data, app or file format changed.'
     ]
   },
@@ -259,12 +259,11 @@ const UPDATES = [
     date: '2026-12-03',
     dateLabel: '3 December 2026',
     type: 'Feature',
-    title: 'CoolCloud 27 beta is open, with a banner and an admin card in 26',
+    title: 'CoolCloud 27 beta opened, then was withdrawn',
     body: [
-      'CoolCloud 27 runs at `/v27/`: eight app spaces, a docked sidebar that never moves, an autohiding topbar, an app menu behind the logo, All apps with pinning, and Cody.',
-      'The 26 workspace now shows a dismissible beta banner above the content, and Admin → CoolCloud 27 explains the beta and can show or hide that banner on the current browser.',
-      '26 stays the default client at `/`; `/26/` also serves it. Switching back from 27 is one click in the account menu.',
-      'The service worker is `cc-v53` and caches both shells.'
+      'CoolCloud 27 was published as a beta: eight app spaces, a docked sidebar, an autohiding topbar, an app menu behind the logo, All apps with pinning, and Cody.',
+      'It was withdrawn in December 2026 before release. The 27 client, its page and every link to it are removed; 26 is the only client and nothing was migrated, so there is nothing to undo.',
+      '26 stays the client at `/`; `/26/` also serves it. The service worker is `cc-v63`.'
     ]
   },
   {
@@ -485,16 +484,16 @@ const ROADMAP = [
     when: 'Now — December 2026',
     tag: 'Beta',
     items: [
-      '27 beta at `/v27/` with 26 as the default client.',
+      '26 is the only client, served at `/` and `/26/`.',
       'Security hardening train: headers, no-store API responses, secure cookies, sign-in throttling.',
       'Revamp wave 0: the shared power layer designed and the 50-app benchmark written.'
     ]
   },
   {
     when: '2027 · Q1',
-    tag: '27 GA',
+    tag: 'Wave 1',
     items: [
-      'CoolCloud 27 general availability; 26 keeps receiving fixes only.',
+      '26 keeps receiving features through 2027, then fixes only.',
       'Wave 1 (10 apps): file hub, secure sharing, help center, support portal, feedback, status page, resource booking, quality checks, service dashboard, and the shared power layer.',
       'Every app gains CSV export, saved views and keyboard shortcuts.'
     ]
@@ -505,7 +504,7 @@ const ROADMAP = [
     items: [
       'Backup proof, file activity, service directory, volunteer, club, event operations, nonprofit and surveys revamped.',
       'Cody gains read access to any record he is granted, with the Defender prompt on every read.',
-      'Mobile shell parity for the eight spaces.'
+      'Mobile shell parity for the main apps.'
     ]
   },
   {
@@ -522,16 +521,15 @@ const ROADMAP = [
     tag: '26 feature freeze',
     items: [
       'CoolCloud 26 stops receiving new features; security and data fixes continue.',
-      '27 becomes the recommended client in every guide, installer and the admin console.',
       'Wave 5 (media shelf) begins.'
     ]
   },
   {
     when: '2028 · Q1',
-    tag: '27 default',
+    tag: 'Maintenance',
     items: [
-      'New installations open 27 by default; 26 remains installed and reachable at `/26/`.',
-      'One-time migration assistant for pinned apps, saved views and dashboard layouts.',
+      '26 remains the client at `/` and `/26/`, with security and data fixes only.',
+      'Pinned apps, saved views and dashboard layouts stay as they are; nothing needs migrating.',
       'Security update cadence: monthly, plus out-of-band patches within 72 hours for critical issues.'
     ]
   },
@@ -555,10 +553,10 @@ const ROADMAP = [
   },
   {
     when: '2029 · 1 January',
-    tag: '27 required',
+    tag: '26 retired',
     items: [
-      'CoolCloud 27 is the only client. The 26 bundle is no longer shipped or supported.',
-      'Every existing account is already migrated; the 26 files stay published for archival reading.',
+      'CoolCloud 26 is retired. The 26 bundle is no longer shipped or supported.',
+      'The 26 files stay published for archival reading.',
       'The revamp program continues against the next benchmark round.'
     ]
   }
@@ -567,7 +565,7 @@ const ROADMAP = [
 const CADENCE = [
   ['Security update', 'Every release carries a security review: dependency checks, header and cookie policy, permission checks on every route, and a written note of what changed.'],
   ['Feature update', 'One visible capability per release, chosen from the app tracker so the plan moves forward instead of drifting.'],
-  ['Bug check', 'Both clients are exercised: 26 at `/`, 27 at `/v27/`, including the shared modules they both use.'],
+  ['Bug check', 'The 26 client is exercised at `/` and `/26/`, including the shared modules it mounts.'],
   ['Publish', 'The update lands here, in the changelog, and in the GitHub commit that carries it.']
 ];
 
@@ -583,7 +581,6 @@ const NAV = [
   ['roadmap.html', 'Road to 2029'],
   ['guides.html', 'Guides'],
   ['changelog.html', 'Changelog'],
-  ['27.html', 'CoolCloud 27'],
   ['26.html', 'CoolCloud 26']
 ];
 
@@ -671,7 +668,7 @@ ${body}
   <div class="wrap foot-inner">
     <div>
       <b>CC NEWS</b> · Guides, updates and the road to 2029.
-      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the default client, 27 is the beta at <code>/v27/</code>.</p>
+      <p class="tiny">CoolCloud is a self-hosted collaboration suite. 26 is the only client, served at <code>/</code> and <code>/26/</code>.</p>
     </div>
     <div class="foot-links">
       <a href="updates.html">Updates</a>
@@ -727,17 +724,17 @@ const latestThree = UPDATES.slice(0, 3);
 const HOME = `<section class="hero">
   <div class="wrap">
     <p class="kicker">Issue 1 · ${UPDATED}</p>
-    <h1>CoolCloud 27 is a beta you can try today. The plan runs to 2029.</h1>
-    <p class="lede">Eight app spaces, a sidebar that stays put, an autohiding topbar, an app menu behind the logo and Cody — one assistant for the whole workspace. 26 keeps working, unchanged, until 27 is required on 1 January 2029.</p>
+    <h1>CoolCloud 26 is the client. The plan runs to 2029.</h1>
+    <p class="lede">One self-hosted workspace for files, mail, calendar, work, customers and code, with 50 apps that export their own data. The 27 preview was withdrawn before release, so 26 is the only client at <code>/</code> and <code>/26/</code>.</p>
     <div class="row">
-      <a class="btn primary" href="27.html">What is in 27</a>
+      <a class="btn primary" href="26.html">What is in 26</a>
       <a class="btn" href="roadmap.html">Road to 2029</a>
       <a class="btn ghost" href="apps.html">50-app revamp tracker</a>
     </div>
     <dl class="statrow">
       <div><dt>Batches shipped</dt><dd>5 / 10</dd></div>
       <div><dt>Competitors benchmarked</dt><dd>21</dd></div>
-      <div><dt>27 becomes required</dt><dd>1 Jan 2029</dd></div>
+      <div><dt>26 feature freeze</dt><dd>Q4 2027</dd></div>
       <div><dt>26 status</dt><dd>Supported</dd></div>
     </dl>
   </div>
@@ -746,34 +743,34 @@ const HOME = `<section class="hero">
 <section class="wrap section">
   <div class="section-head">
     <h2>Top story</h2>
-    <a class="more" href="27.html">Everything about 27 →</a>
+    <a class="more" href="26.html">Everything about 26 →</a>
   </div>
   <article class="feature">
     <div class="feature-body">
-      <p class="kicker">Beta · available now</p>
-      <h3>CoolCloud 27, without the migration</h3>
-      <p>27 is a new shell around the same accounts, files, mail and calendar. Nothing is copied and nothing is locked: sign in at <code>/v27/</code> and you are in the same workspace with the new interface. The 26 client stays at <code>/</code> and <code>/26/</code>, and 27's account menu has a one-click <em>Switch to CoolCloud 26</em>.</p>
-      <p>In 26 you will now see a dismissible beta banner above the content, and admins get <strong>Admin → CoolCloud 27</strong> with the same controls plus the show-again button. Both are per browser, so nobody is forced into a preview they did not ask for.</p>
+      <p class="kicker">Client · stable</p>
+      <h3>The 27 preview is withdrawn; 26 carries the plan</h3>
+      <p>The 27 beta was pulled before release. Its page, its shell and the invitations to try it were removed, so nothing in CoolCloud links to a client that is not there. Accounts, files, mail and calendar were never moved, so there is nothing to undo.</p>
+      <p>26 keeps the same interface and the same data: docked sidebar, cross-tab idle lock, search as a page, and the 50-app revamp program shipping five apps per update.</p>
       <ul class="checks">
-        <li>Eight spaces: Files, Mail, Calendar, Work, Connect, Customers, Developer, Cody.</li>
-        <li>Contextual sidebar — Files shows files, trash, versions, Defender, blocked and backup.</li>
-        <li>All apps with pinning, an app menu behind the logo, and the setup guide inside the app.</li>
-        <li>Remix Icons across the 27 chrome; the 26 app bodies keep their original icons.</li>
+        <li>Files, Mail, Calendar, Work, Connect, Customers, Developer and 50 Phase 1 apps.</li>
+        <li>Local-first records, CSV export everywhere, no plan gate on reports.</li>
+        <li>Security headers, no-store API responses and sign-in throttling.</li>
+        <li>Self-hosted with no telemetry and no mandatory cloud.</li>
       </ul>
     </div>
     <aside class="feature-side">
       <div class="card mini">
-        <b>Try it</b>
-        <p>Open <code>/v27/</code> on your own account. The banner in 26 links straight there.</p>
+        <b>Run it</b>
+        <p>26 is served at <code>/</code> and <code>/26/</code>.</p>
         <a class="btn small primary" href="${REPO}" rel="noopener">Get CoolCloud</a>
       </div>
       <div class="card mini">
-        <b>Stay on 26</b>
-        <p>Dismiss the banner, or hide it for this browser from Admin → CoolCloud 27.</p>
+        <b>Support window</b>
+        <p>Features through 2027, security fixes after the freeze, read-only in 2028.</p>
       </div>
       <div class="card mini warn">
-        <b>27 required</b>
-        <p>26 stops receiving features after Q4 2027 and is removed on 1 January 2029.</p>
+        <b>Retirement</b>
+        <p>26 is retired on 1 January 2029; the files stay published for archival reading.</p>
       </div>
     </aside>
   </article>
@@ -807,17 +804,16 @@ const HOME = `<section class="hero">
 <section class="wrap section">
   <div class="deadline">
     <div>
-      <p class="kicker">Deprecation</p>
-      <h2>27 is required on 1 January 2029</h2>
-      <p>Not a surprise shutdown: 26 is feature-frozen at the end of 2027, goes read-only in 2028, and every account gets a guided migration with an export and a rollback path before the switch. The full schedule, with what happens each quarter, is on the roadmap.</p>
+      <p class="kicker">Support</p>
+      <h2>26 is supported to 1 January 2029</h2>
+      <p>Not a surprise shutdown: 26 is feature-frozen at the end of 2027, goes read-only in 2028, and every account keeps an export and a rollback path. The full schedule, with what happens each quarter, is on the roadmap.</p>
       <div class="row"><a class="btn primary" href="roadmap.html">Read the schedule</a></div>
     </div>
     <ul class="timeline-mini">
-      <li><b>2027 Q1</b><span>27 general availability</span></li>
       <li><b>2027 Q4</b><span>26 feature freeze</span></li>
-      <li><b>2028 Q1</b><span>27 default for new installs</span></li>
+      <li><b>2028 Q1</b><span>Security-only maintenance</span></li>
       <li><b>2028 Q3</b><span>26 read-only</span></li>
-      <li><b>2029 Q1</b><span>27 required</span></li>
+      <li><b>2029 Q1</b><span>26 retired</span></li>
     </ul>
   </div>
 </section>
@@ -953,7 +949,7 @@ const APPS_PAGE = `<section class="wrap page-head">
 const ROADMAP_PAGE = `<section class="wrap page-head">
   <p class="kicker">Plan</p>
   <h1>Road to 2029</h1>
-  <p class="lede">Quarterly, written down, and kept. Security and feature updates ship together; 27 becomes the only client on 1 January 2029.</p>
+  <p class="lede">Quarterly, written down, and kept. Security and feature updates ship together; 26 is retired on 1 January 2029.</p>
 </section>
 
 <section class="wrap section">
@@ -991,13 +987,10 @@ const ROADMAP_PAGE = `<section class="wrap page-head">
 </section>`;
 
 const GUIDES = [
-  ['Try CoolCloud 27', 'Sign in at <code>/v27/</code>, or use the banner in 26. Same account, same data, new shell.', '27.html'],
-  ['Switch back to 26', 'In 27, open the account menu and choose <em>Switch to CoolCloud 26</em>. Nothing is migrated, so nothing has to be undone.', '26.html'],
-  ['Hide the beta banner', 'Dismiss it with the × on the banner, or use Admin → CoolCloud 27 in 26 to hide it for this browser.', '27.html'],
   ['Harden an instance', 'HTTPS in front, strict headers, no-store API responses, Secure session cookies and sign-in throttling — the December 2026 update covers the last four.', 'updates.html'],
   ['Plan a migration', 'Export, verify, migrate, roll back. The 2028 window and its checkpoints are on the roadmap.', 'roadmap.html'],
   ['Revamp an app', 'Pick a row in the tracker, match the benchmark, then ship parity before the extras: local-first records, CSV export, audit trail.', 'apps.html'],
-  ['Read the changelog', 'Version notes from 2.2.0 to 27.0.0, with the fixes listed separately for 26.', 'changelog.html'],
+  ['Read the changelog', 'Version notes from 2.2.0 to today, with the fixes listed separately for 26.', 'changelog.html'],
   ['Write an update', 'Every update needs a date, a type, what changed, and what a reader has to do — usually nothing.', 'updates.html']
 ];
 
@@ -1028,8 +1021,9 @@ const CHANGELOG_PAGE = `<section class="wrap page-head">
 
 <section class="wrap section">
   <article class="card release">
-    <header class="release-head"><h2>27.0.0 — CoolCloud 27 beta</h2><span class="pill">Beta</span></header>
+    <header class="release-head"><h2>27.0.0 — CoolCloud 27 beta (withdrawn)</h2><span class="pill">Withdrawn</span></header>
     <p class="release-date">December 2026</p>
+    <p><strong>Withdrawn December 2026.</strong> The 27 client is no longer served and 26 is the only client again. Nothing was migrated, so nothing has to be undone.</p>
     <h3>The 27 interface</h3>
     <ul class="bullets">
       <li>Eight app spaces — Files, Mail, Calendar, Work, Connect, Customers, Developer and Cody — replace 86 loose entries.</li>
@@ -1052,7 +1046,7 @@ const CHANGELOG_PAGE = `<section class="wrap page-head">
     <h3>Server</h3>
     <ul class="bullets">
       <li>API responses are no-store; response headers include Permissions-Policy and Cross-Origin-Opener-Policy; HSTS is added behind HTTPS; session cookies are Secure on HTTPS.</li>
-      <li>/26/ serves the 26 client; /v27/ and / both keep working.</li>
+      <li>/26/ serves the 26 client; / also keeps working.</li>
     </ul>
   </article>
 
@@ -1061,41 +1055,6 @@ const CHANGELOG_PAGE = `<section class="wrap page-head">
     <p class="release-date">Earlier</p>
     <p>Fifty Community apps promoted from planned catalogue entries to working apps, each with its own manifest, route, collection, playbook, four live KPI cards, filters, search and a starter record. The revamp program picks these fifty up.</p>
   </article>
-</section>`;
-
-const page27 = `<section class="wrap page-head">
-  <p class="kicker">Client · beta</p>
-  <h1>CoolCloud 27</h1>
-  <p class="lede">The 2027 workspace. Same accounts, files, mail and calendar as 26 — a new shell around them.</p>
-  <div class="row">
-    <a class="btn primary" href="${REPO}" rel="noopener">Get the code</a>
-    <a class="btn ghost" href="26.html">Compare with 26</a>
-  </div>
-</section>
-<section class="wrap section">
-  <div class="grid-2">
-    <article class="card">
-      <h3>What it is</h3>
-      <ul class="bullets">
-        <li>Eight spaces: Files, Mail, Calendar, Work, Connect, Customers, Developer, Cody.</li>
-        <li>Docked 64px sidebar, contextual navigation per app, overlay drawer below 761px.</li>
-        <li>Autohiding topbar, app chip beside the logo, app menu and All apps with pinning.</li>
-        <li>Cody, gated behind a configured provider, with Defender permission on every file read.</li>
-        <li>In-app setup: five steps, each linking to the screen that owns it.</li>
-      </ul>
-    </article>
-    <article class="card">
-      <h3>Where to find it</h3>
-      <ul class="bullets">
-        <li><code>/v27/</code> — the beta, always available.</li>
-        <li>26's beta banner, or Admin → CoolCloud 27 in 26.</li>
-        <li>The railway link in the 26 sidebar footer.</li>
-        <li>Your 26 account menu stays the way back.</li>
-      </ul>
-      <h3>Status</h3>
-      <p>Beta through 2027 Q1, general availability in 2027 Q1, the default for new installs from 2028 Q1, and the only client from 1 January 2029.</p>
-    </article>
-  </div>
 </section>`;
 
 const page26 = `<section class="wrap page-head">
@@ -1111,8 +1070,7 @@ const page26 = `<section class="wrap page-head">
         <li>The sidebar is docked at 64px and hovering its edge no longer moves the page.</li>
         <li>The idle lock is shared across tabs and locks immediately on returning to a stale tab.</li>
         <li>The A shortcut and spotlight overlay are removed.</li>
-        <li>A dismissible 27 beta banner sits above the content.</li>
-        <li>Admin → CoolCloud 27 explains the beta and controls the banner per browser.</li>
+        <li>The 27 preview was withdrawn before release; 26 is the only client.</li>
       </ul>
     </article>
     <article class="card">
@@ -1437,7 +1395,7 @@ const written = [
   page({
     file: 'updates.html',
     title: 'Updates',
-    description: 'Security updates, feature updates and fixes for CoolCloud 26 and 27.',
+    description: 'Security updates, feature updates and fixes for CoolCloud 26.',
     body: UPDATES_PAGE,
     active: 'updates.html'
   }),
@@ -1451,30 +1409,23 @@ const written = [
   page({
     file: 'roadmap.html',
     title: 'Road to 2029',
-    description: 'The quarterly plan from the 27 beta to 1 January 2029, when 27 becomes the only CoolCloud client.',
+    description: 'The quarterly plan to 1 January 2029, when CoolCloud 26 is retired.',
     body: ROADMAP_PAGE,
     active: 'roadmap.html'
   }),
   page({
     file: 'guides.html',
     title: 'Guides',
-    description: 'Short guides for trying 27, switching back, hardening an instance, migrating and revamping apps.',
+    description: 'Short guides for hardening an instance, migrating and revamping apps.',
     body: GUIDES_PAGE,
     active: 'guides.html'
   }),
   page({
     file: 'changelog.html',
     title: 'Changelog',
-    description: 'CoolCloud 27.0.0 and 2.2.0 release notes, including the fixes that landed in 26.',
+    description: 'Release notes from 2.2.0 to today, including the fixes that landed in 26.',
     body: CHANGELOG_PAGE,
     active: 'changelog.html'
-  }),
-  page({
-    file: '27.html',
-    title: 'CoolCloud 27',
-    description: 'What CoolCloud 27 is, where to find the beta and when it becomes the default.',
-    body: page27,
-    active: '27.html'
   }),
   page({
     file: '26.html',
