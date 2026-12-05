@@ -501,3 +501,215 @@ export function chime() {
     /* sound is optional */
   }
 }
+
+/* ---------------------------- task drafts -------------------------------- */
+
+export function taskDraft(title, options = {}) {
+  const projectId = options.projectId || '';
+  const assignees = options.assignees || [];
+  /* Numbers stay contiguous inside their prefix: each project, or the
+     project-less "TASK" bucket that Home's quick add writes to. */
+  const numbers = (Array.isArray(options.tasks) ? options.tasks : [])
+    .filter((task) => (task?.projectId || '') === projectId)
+    .map((task) => Number(task?.number) || 0);
+  return {
+    projectId,
+    parentId: null,
+    number: Math.max(0, ...numbers) + 1,
+    title: String(title || '').trim(),
+    description: '',
+    status: options.status || 'To do',
+    priority: 'normal',
+    type: 'task',
+    assignees,
+    watchers: [],
+    start: '',
+    due: '',
+    deadline: '',
+    milestone: '',
+    estimate: 0,
+    logged: 0,
+    labels: [],
+    dependencies: [],
+    sprintId: '',
+    checklist: [],
+    custom: {},
+    comments: [],
+    attachments: [],
+    recurrence: '',
+    archived: false,
+    activity: [{ at: new Date().toISOString(), user: options.user || assignees[0] || '', what: 'created the task' }],
+    completedAt: ''
+  };
+}
+
+/* ---------------------------- user preferences --------------------------- */
+
+export const ACCENT_CHOICES = ['#2563eb', '#0b5fb0', '#1f7048', '#7a3ea8', '#b0522f', '#0f6f75', '#334155', '#a3264f'];
+
+/* The edition plates the project owner made. They ship as the wallpapers for
+   every instance; an account can still upload its own on Enterprise. */
+export const WALLPAPERS = [
+  {
+    id: 'enterprise',
+    name: 'Enterprise edition',
+    src: '/brand/edition-enterprise.webp'
+  },
+  {
+    id: 'community',
+    name: 'Community edition',
+    src: '/brand/edition-community.webp'
+  },
+  /* The rest are gradients, so a new room costs a line of CSS rather than a
+     megabyte of art and renders identically in both clients. */
+  { id: 'mesh', name: 'Blue mesh', css: 'radial-gradient(at 12% 18%, #dbe9ff 0%, transparent 55%), radial-gradient(at 88% 12%, #c7dbff 0%, transparent 50%), radial-gradient(at 70% 88%, #e6efff 0%, transparent 55%), linear-gradient(160deg, #f7faff, #e3ecfb)' },
+  { id: 'blueprint', name: 'Blueprint', css: 'repeating-linear-gradient(0deg, rgba(31,91,216,0.10) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(31,91,216,0.10) 0 1px, transparent 1px 28px), linear-gradient(180deg, #f4f8ff, #e8f0ff)' },
+  { id: 'dusk', name: 'Dusk', css: 'radial-gradient(at 20% 0%, #2b4f8f 0%, transparent 60%), radial-gradient(at 100% 100%, #16324f 0%, transparent 55%), linear-gradient(160deg, #0d1b2c, #12283d)' },
+  { id: 'paper', name: 'Paper', css: 'repeating-linear-gradient(0deg, rgba(15,36,55,0.035) 0 1px, transparent 1px 26px), linear-gradient(170deg, #fbfaf6, #f1efe7)' }
+];
+
+/** The Enterprise plate is the room every workspace starts in. */
+export function defaultWallpaperId() {
+  return 'enterprise';
+}
+
+export function wallpaperSrc(value) {
+  if (!value) return '';
+  const builtin = WALLPAPERS.find((paper) => paper.id === value);
+  if (builtin) return builtin.src;
+  if (/^(data:image\/|https?:\/|\/)/i.test(String(value))) return String(value);
+  return '';
+}
+
+/** Resize and re-encode an upload so large photos save without an error. */
+export async function wallpaperFileData(file) {
+  const url = URL.createObjectURL(file);
+  const image = await new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('That image could not be read'));
+    img.src = url;
+  }).finally(() => URL.revokeObjectURL(url));
+  const scale = Math.min(1, 1920 / Math.max(image.width, image.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(image.width * scale));
+  canvas.height = Math.max(1, Math.round(image.height * scale));
+  const context = canvas.getContext('2d');
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const encode = () => {
+    let quality = 0.86;
+    let data = canvas.toDataURL('image/webp', quality);
+    while (data.length > 700000 && quality > 0.3) {
+      quality -= 0.08;
+      data = canvas.toDataURL('image/webp', quality);
+    }
+    if (!data.startsWith('data:image/webp')) data = canvas.toDataURL('image/jpeg', quality);
+    return data;
+  };
+  let data = encode();
+  if (data.length > 950000) {
+    canvas.width = Math.max(1, Math.round(canvas.width / 2));
+    canvas.height = Math.max(1, Math.round(canvas.height / 2));
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    data = encode();
+  }
+  return data;
+}
+
+/** The image an administrator attached to the active workspace (or to all). */
+export function adminWallpaper() {
+  const set = state.branding?.wallpapers || {};
+  if (!set || set.mode === 'user') return '';
+  let workspace = '';
+  try {
+    workspace = localStorage.getItem('cc:connect:workspace') || '';
+  } catch {
+    workspace = '';
+  }
+  return wallpaperSrc((workspace && set.workspaces?.[workspace]) || set.all || '');
+}
+
+/** True when an administrator image must win over every personal choice. */
+export function wallpaperLocked() {
+  return state.branding?.wallpapers?.mode === 'locked' && Boolean(adminWallpaper());
+}
+
+/** Paint value for a wallpaper: a gradient from the catalogue or a real image. */
+function wallpaperPaint(value) {
+  const builtin = WALLPAPERS.find((paper) => paper.id === value);
+  if (builtin?.css) return builtin.css;
+  const src = wallpaperSrc(value);
+  return src ? `url("${src}")` : '';
+}
+
+function applyWallpaper(prefs = {}) {
+  const root = document.documentElement;
+  const chosen = prefs.wallpaper;
+  const mode = state.branding?.wallpapers?.mode || 'user';
+  const managed = mode === 'locked' || mode === 'default' ? adminWallpaper() : '';
+  /* Undefined means "hasn't chosen": the edition plate is the default room
+     behind the glass. An explicit empty string means no wallpaper. */
+  const value = chosen === undefined ? defaultWallpaperId() : chosen;
+  let paint = wallpaperPaint(value);
+  const id = value && String(value).length < 40 ? String(value) : paint ? 'custom' : 'none';
+  if (managed && (mode === 'locked' || chosen === undefined)) paint = `url("${managed}")`;
+  root.dataset.wallpaper = paint ? 'on' : 'off';
+  root.dataset.wallpaperId = managed ? 'admin' : id;
+  if (paint) root.style.setProperty('--cc-wallpaper', paint);
+  else root.style.removeProperty('--cc-wallpaper');
+  const color = String(prefs.wallpaperColor || '');
+  if (/^#[0-9a-f]{6}$/i.test(color)) root.style.setProperty('--cc-wallpaper-color', color);
+  else root.style.removeProperty('--cc-wallpaper-color');
+  /* How strongly the room shows through the chrome: 1 is a full backdrop,
+     lower values make the shell more opaque. */
+  const strength = Number(prefs.wallpaperOpacity);
+  root.style.setProperty('--cc-wallpaper-opacity', String(Number.isFinite(strength) && strength > 0 ? Math.min(1, strength) : 0.75));
+}
+
+applyWallpaper({ wallpaper: '' });
+
+/** The room behind the glass: the edition plate until an account picks
+    something else (or deliberately picks none). */
+export function applyDefaultWallpaper() {
+  if (state.user?.prefs?.wallpaper !== undefined) return;
+  applyWallpaper({ wallpaper: defaultWallpaperId() });
+}
+
+/** Density, text size and a personal accent, all kept on the account. */
+export function applyUserPrefs(user) {
+  const prefs = (user || state.user)?.prefs || {};
+  const root = document.documentElement;
+  root.dataset.density = prefs.density === 'cozy' ? 'cozy' : 'compact';
+  root.dataset.motion = prefs.reduceMotion ? 'reduced' : 'full';
+  root.style.setProperty('--ui-scale', prefs.textScale === 'large' ? '1.04' : prefs.textScale === 'small' ? '0.95' : '1');
+  applyWallpaper(prefs);
+  const accent = String(prefs.accent || '');
+  if (/^#[0-9a-f]{6}$/i.test(accent)) {
+    root.style.setProperty('--accent', accent);
+    root.style.setProperty('--accent-ink', '#ffffff');
+    root.style.setProperty('--brand', shade(accent, 0.6));
+  }
+  return prefs;
+}
+
+window.addEventListener('cc:workspace-changed', () => {
+  if (state.user) applyUserPrefs();
+});
+
+export function notificationPrefs(user) {
+  const prefs = (user || state.user)?.prefs || {};
+  const notifications = prefs.notifications || {};
+  return {
+    sound: notifications.sound || 'chime',
+    messageSound: notifications.messageSound || 'message',
+    desktop: Boolean(notifications.desktop),
+    preview: notifications.preview !== false
+  };
+}
+
+/** Ask for the browser permission behind Me -> Notifications. */
+export function requestDesktopNotifications() {
+  if (!('Notification' in window)) return Promise.resolve('unsupported');
+  if (Notification.permission === 'granted') return Promise.resolve('granted');
+  return Notification.requestPermission().catch(() => 'denied');
+}

@@ -21,6 +21,14 @@ import {
 import { renderLogin } from './apps/login.js';
 import { PHASE1_APPS } from './apps/suite-phase1.js';
 
+/* Apps call into the 26 shell for navigation. The 27 beta installs its own
+   host here so the same modules work under either chrome. */
+let shellHost = null;
+
+export function setShellHost(host) {
+  shellHost = host || null;
+}
+
 const MODULES = {
   home: () => import('./apps/home.js'),
   search: () => import('./apps/search.js'),
@@ -470,6 +478,7 @@ function tabTitle(app, params, meta) {
 export function openTab(route, { focus = true, title = null } = {}) {
   const { app, params } = parseRoute(route);
   if (!app) return;
+  if (shellHost?.openTab) return shellHost.openTab(route);
   rememberApp(app);
   const existing = state.tabs.find((tab) => tab.route === route);
   if (existing) {
@@ -938,6 +947,7 @@ function renderActivityList() {
 }
 
 export function openActivity() {
+  if (shellHost?.openActivity) return shellHost.openActivity();
   closeActivity();
   refreshNotifications({ silent: true });
   activityEl = document.createElement('div');

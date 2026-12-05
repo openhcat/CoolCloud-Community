@@ -118,6 +118,13 @@ function handleStatic(req, res, url) {
     return true;
   }
 
+  /* CoolCloud 26 stays the default client and 27 is the beta at /v27/.
+     /26/ is the same 26 client for links that name the version. */
+  if (pathname === '/26' || pathname === '/26/' || pathname === '/26/index.html') {
+    serveAsset(req, res, path.join(WEB_ROOT, 'index.html'), 'no-cache');
+    return true;
+  }
+
   const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
   if (relative.includes('..')) {
     sendJson(res, 400, { error: 'Bad path' });
@@ -128,9 +135,12 @@ function handleStatic(req, res, url) {
     sendJson(res, 400, { error: 'Bad path' });
     return true;
   }
-  if (fs.existsSync(full) && fs.statSync(full).isFile()) {
+  /* A directory serves its own index, so /v27/ loads the 27 client instead of
+     falling back to the 26 shell. */
+  const target = fs.existsSync(full) && fs.statSync(full).isDirectory() ? path.join(full, 'index.html') : full;
+  if (fs.existsSync(target) && fs.statSync(target).isFile()) {
     const cache = relative.startsWith('vendor/') ? 'public, max-age=31536000, immutable' : 'no-cache';
-    serveAsset(req, res, full, cache);
+    serveAsset(req, res, target, cache);
     return true;
   }
 

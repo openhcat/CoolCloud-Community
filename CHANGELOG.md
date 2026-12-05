@@ -1,5 +1,16 @@
 # Changelog
 
+## 27.0.6 — The 27 client ships in the repository
+
+- **27 is tracked source now**: `web/v27/index.html`, `web/js/v27/` (shell, registry, route table, Cody, setup), `web/css/v27.css`, the eight design layers it loads, the Remix Icon font, `web/brand/` (the mark and the two edition plates) and `web/wallpapers/` all live in the repository instead of only in the gitignored `instance/`. The app modules 27 mounts came with them: workspace, meet, whiteboards, devices, Defender and the phase 2 flagship configs. `server/index.js` serves a directory's own `index.html`, so `/v27/` loads the 27 shell, and `/26/` serves the 26 client again. `setShellHost()` is in the tracked shell, so one app module navigates under either chrome.
+- **One blue in the chrome**: every dock tile and the apps button uses a single blue gradient, and the per-app gradients (including Cody's rainbow square) are gone. The sidebar and top bar are solid and square where they meet, so the wallpaper can no longer show through the seam as a blue wedge.
+- **The mark instead of the wordmark**: the top bar carries the CoolCloud mark on a white 32px rounded tile, the same size as an app tile, and clicking it opens Hello. The "CoolCloud 27" wordmark is removed.
+- **The Enterprise plate is the default room**: `defaultWallpaperId()` returns `enterprise`, so a workspace with no stored choice opens on the plate; an account that has picked a wallpaper keeps it.
+- **The lock survives a reload**: the 15-minute lock keeps a `cc:v27:locked` flag next to the stored activity time, so reloading the page cannot dismiss a lock that is still in force.
+- **Mail is one pane in 27**: the shell sidebar is the folder rail and the copy the app carries inside itself is hidden, so folders are not listed twice. Four Mail rows share one route, so the shell follows the app's active view and highlights Inbox, Sent, Drafts or Mail settings to match.
+- **Dark mode and phone width checked**: a light edition plate behind the dark workspace washed the page grey in bands, so in dark mode the room is a faint tint and the page keeps its colour; the top bar collapses to the menu, the brand tile and the actions below 760px and the folder rail becomes the drawer. 26 is unchanged.
+- **Service worker** `cc-v62` precaches the 27 shell, its stylesheet, the 27 modules, the Remix Icon font and the mark.
+
 ## 27.0.5 — Batch 5: community operations, and one repository per client
 
 - **Five apps deepened** with parity fields, per-app signals and real KPIs: Event operations (attendees, capacity, budget and spend, permit, plan review; over-budget and past-date-still-planning signals; Upcoming and Over budget KPIs), Neighborhood requests (reported and resolved dates, authority, response target, updates sent; unrouted-urgent and past-target signals), Nonprofit operations (funded period, spend against award, last accepted report, evidence location; overdue report, overspend and missing-evidence signals; Reports due 30d KPI), Home inventory (install date, service interval, last service, receipt link; overdue-service and warranty-ending signals) and Home maintenance (priority, last cost, next date; overdue safety work escalates to a blocking signal).
