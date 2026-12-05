@@ -302,6 +302,11 @@ function afterLogin(session) {
 /* --------------------------------- chrome -------------------------------- */
 
 export function applySidebarPrefs() {
+  /* 26 has one sidebar state: the 64px icon rail. */
+  if (document.getElementById('shell')?.classList.contains('v3')) {
+    setRail(true, { persist: false });
+    return;
+  }
   const prefs = state.user?.prefs || {};
   const badge = document.getElementById('edition-badge');
   if (badge) badge.style.display = prefs.editionBadge === false ? 'none' : '';
@@ -394,6 +399,7 @@ function wireShell() {
   const sidebar = document.getElementById('sidebar');
   sidebar.addEventListener('mouseenter', () => {
     const shell = document.getElementById('shell');
+    if (shell.classList.contains('v3')) return;
     if (!shell.classList.contains('rail') || state.user?.prefs?.railHover === false) return;
     shell.dataset.railHover = '1';
     setRail(false, { persist: false });

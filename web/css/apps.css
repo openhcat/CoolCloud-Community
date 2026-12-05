@@ -2753,3 +2753,21 @@
 [data-theme='dark'] .suite-signal.warn { color: #f0b46a; }
 [data-theme='dark'] .suite-signal.bad { color: #ff9a8f; }
 [data-theme='dark'] .suite-signal.good { color: #59d9a5; }
+
+/* --------------------------- the one sidebar state -------------------------
+   26 keeps the icon rail permanently: 64px of icons, flush against the left
+   edge of the screen, with no labelled state and no collapse control. */
+.shell.rail {
+  --sidebar-rail: 64px;
+}
+.shell.rail .sidebar {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-left: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+.shell.v3 .collapse-btn {
+  display: none !important;
+}

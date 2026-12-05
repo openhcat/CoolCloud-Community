@@ -1,5 +1,10 @@
 # Changelog
 
+## 27.0.8 — 26 keeps one sidebar: the icon rail
+
+- **The 26 sidebar is always the icon rail**: 64px of icons with no labels, no collapse control and no labelled state to return to. Every app stays reachable from the drawer, and every item keeps its tooltip and aria-label.
+- **It sits on the screen edge**: the rail is pinned to the left, top and bottom of the window with no margin or rounded corner, and the workspace starts where the rail ends. On a phone it is the same 64px rail inside the navigation drawer.
+
 ## 27.0.7 — The 27 client is withdrawn
 
 - **27 is gone**: the `/v27/` client, its shell (`web/js/v27/`), stylesheet (`web/css/v27.css`), page, screenshot and service-worker entries are removed. `/` and `/26/` serve the 26 client, which is the only client again.
